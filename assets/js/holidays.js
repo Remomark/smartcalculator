@@ -1,6 +1,6 @@
 /**
  * Dynamic Algorithmic Holiday Engine
- * 100% Client-Side, Zero Hardcoding, Works Dynamically For ANY Year (1900 - 2100+)
+ * Zero Hardcoding, Works Dynamically For ANY Year (1900 - 2100+)
  * Calculates federal civil rules: Nth weekday of month, fixed dates with weekend-observation rules
  */
 class DynamicHolidayEngine {
