@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://smartcalculator.com/sitemap.xml
+Sitemap: https://getsmartcalculator.com/sitemap.xml

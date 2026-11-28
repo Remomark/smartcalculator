@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Core Hub -->
   <url>
-    <loc>https://smartcalculator.com/</loc>
+    <loc>https://getsmartcalculator.com/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
@@ -10,61 +10,61 @@
 
   <!-- Flagship Tools -->
   <url>
-    <loc>https://smartcalculator.com/date-calculator.html</loc>
+    <loc>https://getsmartcalculator.com/date-calculator.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://smartcalculator.com/age-calculator.html</loc>
+    <loc>https://getsmartcalculator.com/age-calculator.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://smartcalculator.com/financial-calculator.html</loc>
+    <loc>https://getsmartcalculator.com/financial-calculator.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://smartcalculator.com/fitness-calculator.html</loc>
+    <loc>https://getsmartcalculator.com/fitness-calculator.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://smartcalculator.com/hours-calculator.html</loc>
+    <loc>https://getsmartcalculator.com/hours-calculator.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://smartcalculator.com/gpa-calculator.html</loc>
+    <loc>https://getsmartcalculator.com/gpa-calculator.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://smartcalculator.com/password-generator.html</loc>
+    <loc>https://getsmartcalculator.com/password-generator.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://smartcalculator.com/conversion-calculator.html</loc>
+    <loc>https://getsmartcalculator.com/conversion-calculator.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://smartcalculator.com/percentage-calculator.html</loc>
+    <loc>https://getsmartcalculator.com/percentage-calculator.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://smartcalculator.com/time-calculator.html</loc>
+    <loc>https://getsmartcalculator.com/time-calculator.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -72,25 +72,25 @@
 
   <!-- Legal & Trust (High Google E-E-A-T signals) -->
   <url>
-    <loc>https://smartcalculator.com/about.html</loc>
+    <loc>https://getsmartcalculator.com/about.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://smartcalculator.com/privacy.html</loc>
+    <loc>https://getsmartcalculator.com/privacy.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://smartcalculator.com/terms.html</loc>
+    <loc>https://getsmartcalculator.com/terms.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://smartcalculator.com/contact.html</loc>
+    <loc>https://getsmartcalculator.com/contact.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

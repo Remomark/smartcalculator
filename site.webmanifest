@@ -1,6 +1,6 @@
 {
-  "name": "SmartCalculator - Instant Client-Side Tools",
-  "short_name": "SmartCalculator",
+  "name": "getsmartcalculator.com - Instant Online Calculators",
+  "short_name": "GetSmartCalculator",
   "description": "Fast, private, instant calculators for date, finance, health, and math.",
   "start_url": "/index.html",
   "display": "standalone",
