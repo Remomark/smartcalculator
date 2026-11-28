@@ -1574,3 +1574,56 @@ select.form-control {
 .chip-btn:active {
   transform: scale(0.96);
 }
+
+/* ========================================================================= */
+/* 10-TOOL DIRECT NAVIGATION BAR (Google Indexing & Fast Switcher)           */
+/* ========================================================================= */
+.tools-subnav {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  position: relative;
+  z-index: 990;
+}
+
+.tools-subnav-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0.4rem 0.5rem;
+}
+
+.tools-subnav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.tool-sublink {
+  text-decoration: none;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.tool-sublink:hover {
+  color: var(--primary);
+  background: #f1f5f9;
+  border-color: var(--border);
+}
+
+.tool-sublink.active {
+  color: var(--primary);
+  background: var(--primary-light);
+  border-color: rgba(79, 70, 229, 0.25);
+  font-weight: 800;
+}
