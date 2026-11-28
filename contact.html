@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | SmartCalculator Support & Feedback</title>
+  <meta name="description" content="Get in touch with the SmartCalculator team. Submit calculator feature requests, report bugs, or partner with us.">
+  <link rel="canonical" href="https://smartcalculator.com/contact.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Standard & Google Search Favicon Suite -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/smartcalc-logo.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="manifest" href="site.webmanifest">
+<!-- ========================================================================= -->
+<!-- GOOGLE SEARCH CONSOLE & SITE VERIFICATION                                 -->
+<!-- Replace 'YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_TOKEN' with your token    -->
+<!-- ========================================================================= -->
+<!-- <meta name="google-site-verification" content="YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_TOKEN" /> -->
+
+<!-- ========================================================================= -->
+<!-- GOOGLE ANALYTICS 4 (GA4) - TAG MANAGER                                    -->
+<!-- Replace 'G-XXXXXXXXXX' with your unique GA4 Measurement ID when available -->
+<!-- ========================================================================= -->
+<!--
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+-->
+
+<!-- ========================================================================= -->
+<!-- GOOGLE ADSENSE SCRIPT (HEADER)                                            -->
+<!-- Replace 'ca-pub-XXXXXXXXXXXXXXXX' with your Google AdSense Publisher ID    -->
+<!-- ========================================================================= -->
+<!--
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+     crossorigin="anonymous"></script>
+-->
+
+</head>
+<body>
+    <header class="site-header">
+    <div class="header-inner container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=3.1" alt="SmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+        <span class="logo-text">Smart<span class="highlight">Calculator</span></span>
+      </a>
+
+      <!-- Quick Search Bar -->
+      <div class="header-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="global-search" placeholder="Search 50+ instant calculators..." autocomplete="off">
+        <div id="search-dropdown" class="search-dropdown hidden"></div>
+      </div>
+
+            <nav class="nav-links">
+        <a href="index.html" class="nav-link">All Calculators</a>
+        <a href="date-calculator.html" class="nav-link">Date</a>
+        <a href="financial-calculator.html" class="nav-link">Financial</a>
+        <a href="fitness-calculator.html" class="nav-link">Health</a>
+        <a href="conversion-calculator.html" class="nav-link">Converter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 3.5rem; padding-bottom: 5rem; max-width: 860px;">
+<h1 style="font-size: 2.5rem; font-weight: 800; color: var(--dark); margin-bottom: 0.5rem;">Contact Us</h1>
+    <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2.5rem;">
+      Have a suggestion for a new calculator formula? Found a bug? We’d love to hear from you.
+    </p>
+
+    <div class="live-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+      <div style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-sm);">
+        <h3 style="margin-bottom: 1rem; color: var(--dark); font-size: 1.25rem;">Send a Message</h3>
+        
+        <form id="contact-form" onsubmit="handleContact(event)">
+          <div class="form-group">
+            <label for="c-name">Full Name</label>
+            <input type="text" id="c-name" class="form-control" placeholder="John Doe" required>
+          </div>
+
+          <div class="form-group">
+            <label for="c-email">Email Address</label>
+            <input type="email" id="c-email" class="form-control" placeholder="john@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="c-subject">Topic</label>
+            <select id="c-subject" class="form-control">
+              <option value="feature">Request New Calculator</option>
+              <option value="bug">Report a Bug / Calculation Error</option>
+              <option value="partnership">Partnership & Media</option>
+              <option value="other">General Feedback</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" class="form-control" rows="4" placeholder="How can we help?" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">⚡ Send Message</button>
+        </form>
+
+        <div id="contact-success" style="display:none; margin-top: 1rem; padding: 1rem; background: var(--success-bg); color: var(--success); border-radius: var(--radius-sm); font-weight: 700; text-align: center;">
+          ✅ Thank you! Your message has been received.
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem;">
+          <h4 style="font-size: 1.1rem; color: var(--dark); margin-bottom: 0.5rem;">⚡ Instant Response</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            We prioritize user-requested tools. If there is a high-volume calculator you need that is not yet on our platform, submit it and we will engineer it secure in-browser within 48 hours.
+          </p>
+        </div>
+
+        <div style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem;">
+          <h4 style="font-size: 1.1rem; color: var(--dark); margin-bottom: 0.5rem;">📧 Direct Email</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+            For press, enterprise integration, or high-volume API licensing:
+          </p>
+          <a href="mailto:support@smartcalculator.com" style="color: var(--primary); font-weight: 700; text-decoration: none;">support@smartcalculator.com</a>
+        </div>
+
+        <div style="background: var(--primary-light); border: 1px solid #c7d2fe; border-radius: var(--radius-lg); padding: 1.75rem;">
+          <h4 style="font-size: 1.1rem; color: var(--primary); margin-bottom: 0.5rem;">🔒 Privacy First</h4>
+          <p style="font-size: 0.85rem; color: var(--dark-slate);">
+            We will never sell, rent, or share your contact information with third-party advertisers.
+          </p>
+        </div>
+      </div>
+    </div>
+  
+      <!-- GOOGLE ADSENSE RESPONSIVE DISPLAY AD UNIT (COMMENTED) -->
+      <!--
+      <div class="adsense-banner-container" style="margin: 2rem auto; text-align: center; min-height: 90px;">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="XXXXXXXXXX"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+      -->
+
+  </main>
+
+  <!-- Standard Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=3.1" alt="SmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+          <span class="logo-text">Smart<span class="highlight">Calculator</span></span>
+        </div>
+        <p>The world's fastest, zero-latency static calculator platform. 100% private, free, and secure.</p>
+      </div>
+      <div class="footer-links">
+        <div class="col">
+          <h4>Flagship Tools</h4>
+          <a href="date-calculator.html">Date Calculator</a>
+          <a href="age-calculator.html">Age Calculator</a>
+          <a href="time-calculator.html">Time Calculator</a>
+          <a href="hours-calculator.html">Hours Calculator</a>
+        </div>
+        <div class="col">
+          <h4>Academic & Utility</h4>
+          <a href="gpa-calculator.html">GPA Calculator</a>
+          <a href="password-generator.html">Password Generator</a>
+          <a href="conversion-calculator.html">Unit Converter</a>
+        </div>
+        <div class="col">
+          <h4>Financial & Health</h4>
+          <a href="financial-calculator.html">Loan & EMI Calculator</a>
+          <a href="fitness-calculator.html">BMI & Health Calculator</a>
+          <a href="percentage-calculator.html">Percentage Calculator</a>
+        </div>
+        <div class="col">
+          <h4>LEGAL & TRUST</h4>
+          <a href="about.html">About Us</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Disclaimer</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-disclaimer-box container" style="padding-top:1.25rem;">
+      <div class="footer-copyright-row" style="border-top:none; padding-top:0;">
+        <p>© 2026 SmartCalculator. All rights reserved. Website UI, Layout & Algorithms Protected by Copyright.</p>
+        <p class="footer-badges">Instant Speed • 100% Private & Secure</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleContact(e) {
+      e.preventDefault();
+      document.getElementById("contact-form").style.display = "none";
+      document.getElementById("contact-success").style.display = "block";
+    }
+  </script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage Calculator - Increase, Decrease & Difference | SmartCalculator</title>
+  <meta name="description" content="Calculate percentage difference, percentage increase/decrease, discount prices, and fractions instantly with 0ms latency.">
+  <link rel="canonical" href="https://smartcalculator.com/percentage-calculator.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Standard & Google Search Favicon Suite -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/smartcalc-logo.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="manifest" href="site.webmanifest">
+  <style>
+    .page-hero {
+      background: #f8fafc;
+      padding: 1.25rem 0 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-title {
+      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.25rem;
+    }
+    .page-desc {
+      color: var(--text-muted);
+      max-width: 700px;
+      font-size: 0.95rem;
+    }
+    .calc-mode-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+      overflow-x: auto;
+    }
+    .calc-mode-tab {
+      background: none;
+      border: none;
+      padding: 0.5rem 0.85rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .calc-mode-tab:hover {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .calc-mode-tab.active {
+      color: #ffffff;
+      background: var(--primary);
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+    }
+    .problem-panel {
+      display: none;
+    }
+    .problem-panel.active {
+      display: block;
+    }
+    .quick-preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+    .chip-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Standard Global Header -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=3.1" alt="SmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+        <span class="logo-text">Smart<span class="highlight">Calculator</span></span>
+      </a>
+
+      <!-- Quick Search Bar -->
+      <div class="header-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="global-search" placeholder="Search 50+ instant calculators..." autocomplete="off">
+        <div id="search-dropdown" class="search-dropdown hidden"></div>
+      </div>
+
+            <nav class="nav-links">
+        <a href="index.html" class="nav-link">All Calculators</a>
+        <a href="date-calculator.html" class="nav-link">Date</a>
+        <a href="financial-calculator.html" class="nav-link active">Financial</a>
+        <a href="fitness-calculator.html" class="nav-link">Health</a>
+        <a href="conversion-calculator.html" class="nav-link">Converter</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-title">Percentage Calculator</h1>
+      <p class="page-desc">Calculate percentage of a number, percentage change, price discounts, and fraction ratios with instant 0ms calculation.</p>
+    </div>
+  </section>
+
+  <!-- BALANCED 3-COLUMN AD & CONTENT ARCHITECTURE -->
+  <div class="site-wrapper-with-gutters" style="margin-top: 1.5rem;">
+    <!-- 1. LEFT SKYSCRAPER BANNER (160x600) -->
+    <aside class="ad-gutter ad-gutter-left">
+      <div class="ad-slot-skyscraper">
+        <span class="ad-label">Advertisement</span>
+        <span>Google AdSense</span>
+        <span class="ad-dims">160x600 Skyscraper</span>
+        <p style="font-size:0.7rem; color:#94a3b8; margin-top:0.5rem;">Left Side Space</p>
+      </div>
+    </aside>
+
+    <!-- 2. CENTER STAGE: TRIPLE PANEL (Inputs | Results | Other Calculators) -->
+    <div class="site-main-column">
+      <main class="container" style="padding-top: 0; padding-bottom: 3rem;">
+        <div class="stage-triple-grid">
+          <!-- Col 1: Percentage Controls -->
+          <div class="live-controls">
+            <h3 style="margin-bottom: 1rem; font-size: 1.15rem; color: var(--dark);">Percentage Calculations</h3>
+
+            <!-- Problem Tabs -->
+            <div class="calc-mode-tabs">
+              <button class="calc-mode-tab active" onclick="switchMode('p1')">P% of X</button>
+              <button class="calc-mode-tab" onclick="switchMode('p2')">Change (% Δ)</button>
+              <button class="calc-mode-tab" onclick="switchMode('p3')">Discount</button>
+              <button class="calc-mode-tab" onclick="switchMode('p4')">X is what % of Y?</button>
+            </div>
+
+            <!-- Panel 1: What is P% of X? -->
+            <div id="panel-p1" class="problem-panel active">
+              <div class="form-group">
+                <label>Percentage Rate (%)</label>
+                <div class="stepper-row">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p1-pct', -5)">−</button>
+                  <input type="number" id="p1-pct" class="form-control stepper-input" value="15" step="1">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p1-pct', 5)">+</button>
+                </div>
+                <div class="quick-preset-chips">
+                  <button type="button" class="chip-btn" onclick="setVal('p1-pct', 5)">5%</button>
+                  <button type="button" class="chip-btn" onclick="setVal('p1-pct', 10)">10%</button>
+                  <button type="button" class="chip-btn" onclick="setVal('p1-pct', 15)">15%</button>
+                  <button type="button" class="chip-btn" onclick="setVal('p1-pct', 18)">18% GST</button>
+                  <button type="button" class="chip-btn" onclick="setVal('p1-pct', 20)">20%</button>
+                  <button type="button" class="chip-btn" onclick="setVal('p1-pct', 25)">25%</button>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem;">
+                <label>Base Total (X)</label>
+                <div class="stepper-row">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p1-base', -50)">−</button>
+                  <input type="number" id="p1-base" class="form-control stepper-input" value="250" style="width:120px;" step="10">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p1-base', 50)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Percentage Change (Increase / Decrease) -->
+            <div id="panel-p2" class="problem-panel">
+              <div class="form-group">
+                <label>Starting / Initial Value (V1)</label>
+                <div class="stepper-row">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p2-v1', -10)">−</button>
+                  <input type="number" id="p2-v1" class="form-control stepper-input" value="80" style="width:110px;">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p2-v1', 10)">+</button>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem;">
+                <label>Final / New Value (V2)</label>
+                <div class="stepper-row">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p2-v2', -10)">−</button>
+                  <input type="number" id="p2-v2" class="form-control stepper-input" value="100" style="width:110px;">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p2-v2', 10)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Discount & Savings -->
+            <div id="panel-p3" class="problem-panel">
+              <div class="form-group">
+                <label>Original Price ($ / ₹)</label>
+                <div class="stepper-row">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p3-price', -25)">−</button>
+                  <input type="number" id="p3-price" class="form-control stepper-input" value="120" style="width:110px;">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p3-price', 25)">+</button>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem;">
+                <label>Discount Rate (%)</label>
+                <div class="stepper-row">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p3-disc', -5)">−</button>
+                  <input type="number" id="p3-disc" class="form-control stepper-input" value="20" min="0" max="100">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p3-disc', 5)">+</button>
+                </div>
+                <div class="quick-preset-chips">
+                  <button type="button" class="chip-btn" onclick="setVal('p3-disc', 10)">10% Off</button>
+                  <button type="button" class="chip-btn" onclick="setVal('p3-disc', 20)">20% Off</button>
+                  <button type="button" class="chip-btn" onclick="setVal('p3-disc', 30)">30% Off</button>
+                  <button type="button" class="chip-btn" onclick="setVal('p3-disc', 50)">50% Half Price</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 4: Part of Whole (X is what % of Y?) -->
+            <div id="panel-p4" class="problem-panel">
+              <div class="form-group">
+                <label>Numerator / Part (X)</label>
+                <div class="stepper-row">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p4-x', -5)">−</button>
+                  <input type="number" id="p4-x" class="form-control stepper-input" value="45" style="width:110px;">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p4-x', 5)">+</button>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem;">
+                <label>Denominator / Whole (Y)</label>
+                <div class="stepper-row">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p4-y', -10)">−</button>
+                  <input type="number" id="p4-y" class="form-control stepper-input" value="180" style="width:110px;">
+                  <button type="button" class="stepper-btn" onclick="stepVal('p4-y', 10)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 2: Live Results -->
+          <div class="live-results">
+            <div class="primary-diff-banner">
+              <span class="diff-hero-label" id="res-hero-label">Calculated Answer:</span>
+              <span class="diff-hero-value" id="res-hero-value">37.50</span>
+              <span class="diff-hero-sub" id="res-hero-sub">15% of 250</span>
+            </div>
+
+            <div class="stat-pills-grid">
+              <div class="stat-card" style="border-top: 3px solid var(--primary);">
+                <span class="stat-num" id="res-stat-1">37.50</span>
+                <span class="stat-title" id="res-title-1">Calculated Portion</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #10b981;">
+                <span class="stat-num" id="res-stat-2" style="color:#10b981;">212.50</span>
+                <span class="stat-title" id="res-title-2">Remaining Balance</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #f59e0b;">
+                <span class="stat-num" id="res-stat-3" style="color:#d97706;">3 / 20</span>
+                <span class="stat-title" id="res-title-3">Fraction Ratio</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #06b6d4;">
+                <span class="stat-num" id="res-stat-4" style="color:#0891b2;">0.1500</span>
+                <span class="stat-title" id="res-title-4">Decimal Multiplier</span>
+              </div>
+            </div>
+
+            <div class="breakdown-box" style="margin-top: 1.25rem;">
+              <h4>Mathematical Formula & Step-by-Step:</h4>
+              <p id="res-formula-text" style="font-size: 0.9rem; color: var(--dark); line-height: 1.5; font-family: var(--font-mono); background:#f8fafc; padding:0.65rem; border-radius:var(--radius-sm); border:1px solid var(--border); margin-top:0.4rem;">
+                Answer = (15 / 100) × 250 = 37.50
+              </p>
+            </div>
+          </div>
+
+          <!-- Col 3: OTHER CALCULATORS -->
+          <div class="inline-other-calcs">
+            <div class="inline-other-calcs-title">
+              <span>Other Calculators</span>
+              <span class="sidebar-widget-badge">Quick Access</span>
+            </div>
+            <ul class="sidebar-calc-list">
+              <li class="sidebar-calc-item"><a href="date-calculator.html"><span class="sidebar-calc-icon">📅</span><span class="sidebar-calc-name">Date Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="age-calculator.html"><span class="sidebar-calc-icon">🎂</span><span class="sidebar-calc-name">Age Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="time-calculator.html"><span class="sidebar-calc-icon">⏱️</span><span class="sidebar-calc-name">Time Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="hours-calculator.html"><span class="sidebar-calc-icon">⏰</span><span class="sidebar-calc-name">Hours & Timesheet</span></a></li>
+              <li class="sidebar-calc-item"><a href="financial-calculator.html"><span class="sidebar-calc-icon">💰</span><span class="sidebar-calc-name">Loan & EMI</span></a></li>
+              <li class="sidebar-calc-item active"><a href="percentage-calculator.html"><span class="sidebar-calc-icon">📊</span><span class="sidebar-calc-name">Percentage</span></a></li>
+              <li class="sidebar-calc-item"><a href="fitness-calculator.html"><span class="sidebar-calc-icon">🥗</span><span class="sidebar-calc-name">BMI & Calorie</span></a></li>
+              <li class="sidebar-calc-item"><a href="gpa-calculator.html"><span class="sidebar-calc-icon">🎓</span><span class="sidebar-calc-name">GPA Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="conversion-calculator.html"><span class="sidebar-calc-icon">🔄</span><span class="sidebar-calc-name">Unit Converter</span></a></li>
+              <li class="sidebar-calc-item"><a href="password-generator.html"><span class="sidebar-calc-icon">🔐</span><span class="sidebar-calc-name">Password Generator</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Billboard Banner -->
+        <div class="ad-slot-frame ad-slot-bottom ad-desktop-only" style="margin-top: 2rem;">
+          <span class="ad-label">Advertisement • Pre-Footer Billboard</span>
+          <span>Google AdSense 970x250 / 728x90 Billboard</span>
+          <span class="ad-dims">High-Yield End of Calculation Placement</span>
+        </div>
+      </main>
+    </div>
+
+    <!-- 3. RIGHT SKYSCRAPER BANNER (160x600) -->
+    <aside class="ad-gutter ad-gutter-right">
+      <div class="ad-slot-skyscraper">
+        <span class="ad-label">Advertisement</span>
+        <span>Google AdSense</span>
+        <span class="ad-dims">160x600 Skyscraper</span>
+        <p style="font-size:0.7rem; color:#94a3b8; margin-top:0.5rem;">Right Side Space</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Standard Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=3.1" alt="SmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+          <span class="logo-text">Smart<span class="highlight">Calculator</span></span>
+        </div>
+        <p>The world's fastest, zero-latency static calculator platform. 100% private, free, and secure.</p>
+      </div>
+      <div class="footer-links">
+        <div class="col">
+          <h4>Flagship Tools</h4>
+          <a href="date-calculator.html">Date Calculator</a>
+          <a href="age-calculator.html">Age Calculator</a>
+          <a href="time-calculator.html">Time Calculator</a>
+          <a href="hours-calculator.html">Hours Calculator</a>
+        </div>
+        <div class="col">
+          <h4>Academic & Utility</h4>
+          <a href="gpa-calculator.html">GPA Calculator</a>
+          <a href="password-generator.html">Password Generator</a>
+          <a href="conversion-calculator.html">Unit Converter</a>
+        </div>
+        <div class="col">
+          <h4>Financial & Health</h4>
+          <a href="financial-calculator.html">Loan & EMI Calculator</a>
+          <a href="fitness-calculator.html">BMI & Health Calculator</a>
+          <a href="percentage-calculator.html">Percentage Calculator</a>
+        </div>
+        <div class="col">
+          <h4>LEGAL & TRUST</h4>
+          <a href="about.html">About Us</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Disclaimer</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-disclaimer-box container" style="padding-top:1.25rem;">
+      <div class="footer-copyright-row" style="border-top:none; padding-top:0;">
+        <p>© 2026 SmartCalculator. All rights reserved. Website UI, Layout & Algorithms Protected by Copyright.</p>
+        <p class="footer-badges">Instant Speed • 100% Private & Secure</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Anchor -->
+  <div class="mobile-sticky-anchor" id="mobile-bottom-anchor">
+    <div class="mobile-sticky-inner">
+      <button class="mobile-sticky-close" onclick="document.getElementById('mobile-bottom-anchor').style.display='none'">×</button>
+      <span style="font-size:0.65rem; text-transform:uppercase; color:#94a3b8; font-weight:700;">Google AdSense Sticky Anchor</span>
+      <span style="font-weight:700; color:var(--primary); font-size:0.75rem;">320x50 Mobile Anchor Banner</span>
+    </div>
+  </div>
+
+  <script src="assets/js/calculators-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    let activeMode = 'p1';
+
+    function gcd(a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      while (b) {
+        let t = b;
+        b = a % b;
+        a = t;
+      }
+      return a;
+    }
+
+    function switchMode(mode) {
+      activeMode = mode;
+      document.querySelectorAll('.calc-mode-tab').forEach((tab, idx) => {
+        const modes = ['p1', 'p2', 'p3', 'p4'];
+        tab.classList.toggle('active', modes[idx] === mode);
+      });
+      document.querySelectorAll('.problem-panel').forEach(p => p.classList.remove('active'));
+      const activePanel = document.getElementById('panel-' + mode);
+      if (activePanel) activePanel.classList.add('active');
+      recalc();
+    }
+
+    function stepVal(id, delta) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      let val = parseFloat(el.value) || 0;
+      val += delta;
+      if (el.min !== "" && val < parseFloat(el.min)) val = parseFloat(el.min);
+      if (el.max !== "" && val > parseFloat(el.max)) val = parseFloat(el.max);
+      el.value = val;
+      recalc();
+    }
+
+    function setVal(id, val) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.value = val;
+      recalc();
+    }
+
+    function recalc() {
+      if (activeMode === 'p1') {
+        const pct = parseFloat(document.getElementById('p1-pct').value) || 0;
+        const base = parseFloat(document.getElementById('p1-base').value) || 0;
+        const ans = (pct / 100) * base;
+        const remainder = base - ans;
+        const factor = pct / 100;
+
+        document.getElementById('res-hero-label').textContent = 'Calculated Portion:';
+        document.getElementById('res-hero-value').textContent = ans.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById('res-hero-sub').textContent = `${pct}% of ${base.toLocaleString()}`;
+
+        document.getElementById('res-title-1').textContent = 'Portion Value';
+        document.getElementById('res-stat-1').textContent = ans.toFixed(2);
+        
+        document.getElementById('res-title-2').textContent = 'Remainder (100% − P%)';
+        document.getElementById('res-stat-2').textContent = remainder.toFixed(2);
+
+        // Ratio
+        const div = gcd(pct, 100);
+        document.getElementById('res-title-3').textContent = 'Fraction Ratio';
+        document.getElementById('res-stat-3').textContent = `${pct/div} / ${100/div}`;
+
+        document.getElementById('res-title-4').textContent = 'Decimal Multiplier';
+        document.getElementById('res-stat-4').textContent = factor.toFixed(4);
+
+        document.getElementById('res-formula-text').textContent = 
+          `Portion = (${pct} ÷ 100) × ${base} = ${ans.toFixed(2)}`;
+      }
+      else if (activeMode === 'p2') {
+        const v1 = parseFloat(document.getElementById('p2-v1').value) || 0;
+        const v2 = parseFloat(document.getElementById('p2-v2').value) || 0;
+        if (v1 === 0) {
+          document.getElementById('res-hero-value').textContent = 'Undefined (V1 = 0)';
+          return;
+        }
+        const diff = v2 - v1;
+        const pctChange = (diff / v1) * 100;
+        const sign = pctChange >= 0 ? '+' : '';
+        const direction = pctChange >= 0 ? 'Increase' : 'Decrease';
+
+        document.getElementById('res-hero-label').textContent = `Percentage ${direction}:`;
+        document.getElementById('res-hero-value').textContent = `${sign}${pctChange.toFixed(2)}%`;
+        document.getElementById('res-hero-sub').textContent = `From ${v1} to ${v2} (Δ = ${diff >= 0 ? '+' : ''}${diff.toFixed(2)})`;
+
+        document.getElementById('res-title-1').textContent = 'Percentage Change';
+        document.getElementById('res-stat-1').textContent = `${sign}${pctChange.toFixed(2)}%`;
+
+        document.getElementById('res-title-2').textContent = 'Absolute Difference';
+        document.getElementById('res-stat-2').textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(2)}`;
+
+        document.getElementById('res-title-3').textContent = 'Ratio (V2 / V1)';
+        document.getElementById('res-stat-3').textContent = (v2 / v1).toFixed(4);
+
+        document.getElementById('res-title-4').textContent = 'Direction';
+        document.getElementById('res-stat-4').textContent = direction;
+
+        document.getElementById('res-formula-text').textContent = 
+          `Change % = ((${v2} − ${v1}) ÷ ${v1}) × 100 = (${diff.toFixed(2)} ÷ ${v1}) × 100 = ${pctChange.toFixed(2)}%`;
+      }
+      else if (activeMode === 'p3') {
+        const price = parseFloat(document.getElementById('p3-price').value) || 0;
+        const disc = parseFloat(document.getElementById('p3-disc').value) || 0;
+        const savings = (disc / 100) * price;
+        const finalPrice = Math.max(0, price - savings);
+
+        document.getElementById('res-hero-label').textContent = 'Final Sale Price:';
+        document.getElementById('res-hero-value').textContent = '$' + finalPrice.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById('res-hero-sub').textContent = `You save $${savings.toFixed(2)} (${disc}% off)`;
+
+        document.getElementById('res-title-1').textContent = 'Final Price';
+        document.getElementById('res-stat-1').textContent = '$' + finalPrice.toFixed(2);
+
+        document.getElementById('res-title-2').textContent = 'Total Savings';
+        document.getElementById('res-stat-2').textContent = '$' + savings.toFixed(2);
+
+        document.getElementById('res-title-3').textContent = 'Original Price';
+        document.getElementById('res-stat-3').textContent = '$' + price.toFixed(2);
+
+        document.getElementById('res-title-4').textContent = 'Discount Applied';
+        document.getElementById('res-stat-4').textContent = `${disc}%`;
+
+        document.getElementById('res-formula-text').textContent = 
+          `Savings = ${price} × (${disc} ÷ 100) = $${savings.toFixed(2)} | Final = ${price} − ${savings.toFixed(2)} = $${finalPrice.toFixed(2)}`;
+      }
+      else if (activeMode === 'p4') {
+        const x = parseFloat(document.getElementById('p4-x').value) || 0;
+        const y = parseFloat(document.getElementById('p4-y').value) || 0;
+        if (y === 0) {
+          document.getElementById('res-hero-value').textContent = 'Cannot divide by 0';
+          return;
+        }
+        const pct = (x / y) * 100;
+        const div = gcd(x, y);
+
+        document.getElementById('res-hero-label').textContent = 'Resulting Percentage:';
+        document.getElementById('res-hero-value').textContent = `${pct.toFixed(2)}%`;
+        document.getElementById('res-hero-sub').textContent = `${x} is ${pct.toFixed(2)}% of ${y}`;
+
+        document.getElementById('res-title-1').textContent = 'Percentage of Total';
+        document.getElementById('res-stat-1').textContent = `${pct.toFixed(2)}%`;
+
+        document.getElementById('res-title-2').textContent = 'Difference (Y − X)';
+        document.getElementById('res-stat-2').textContent = (y - x).toFixed(2);
+
+        document.getElementById('res-title-3').textContent = 'Simplified Fraction';
+        document.getElementById('res-stat-3').textContent = `${Math.round(x/div)} / ${Math.round(y/div)}`;
+
+        document.getElementById('res-title-4').textContent = 'Decimal Value';
+        document.getElementById('res-stat-4').textContent = (x / y).toFixed(4);
+
+        document.getElementById('res-formula-text').textContent = 
+          `Percentage = (${x} ÷ ${y}) × 100 = ${(x/y).toFixed(4)} × 100 = ${pct.toFixed(2)}%`;
+      }
+    }
+
+    // Attach real-time input listeners
+    ['p1-pct', 'p1-base', 'p2-v1', 'p2-v2', 'p3-price', 'p3-disc', 'p4-x', 'p4-y'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', recalc);
+    });
+
+    recalc();
+  </script>
+</body>
+</html>

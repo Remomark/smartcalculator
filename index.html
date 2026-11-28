@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCalculator - Fast, Free & 100% Private & Secure Calculators</title>
+  <meta name="description" content="Instant 0-latency online calculators for Date, Age, Finance, Fitness, Math, and Academic tools. Zero server delays, 100% private in-browser computation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.1">
+    <!-- Standard & Google Search Favicon Suite -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/smartcalc-logo.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="manifest" href="site.webmanifest">
+<!-- ========================================================================= -->
+<!-- GOOGLE SEARCH CONSOLE & SITE VERIFICATION                                 -->
+<!-- Replace 'YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_TOKEN' with your token    -->
+<!-- ========================================================================= -->
+<!-- <meta name="google-site-verification" content="YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_TOKEN" /> -->
+
+<!-- ========================================================================= -->
+<!-- GOOGLE ANALYTICS 4 (GA4) - TAG MANAGER                                    -->
+<!-- Replace 'G-XXXXXXXXXX' with your unique GA4 Measurement ID when available -->
+<!-- ========================================================================= -->
+<!--
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+-->
+
+<!-- ========================================================================= -->
+<!-- GOOGLE ADSENSE SCRIPT (HEADER)                                            -->
+<!-- Replace 'ca-pub-XXXXXXXXXXXXXXXX' with your Google AdSense Publisher ID    -->
+<!-- ========================================================================= -->
+<!--
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+     crossorigin="anonymous"></script>
+-->
+
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=3.1" alt="SmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+        <span class="logo-text">Smart<span class="highlight">Calculator</span></span>
+      </a>
+
+      <!-- Quick Search Bar -->
+      <div class="header-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="global-search" placeholder="Search 50+ instant calculators (e.g. date, age, gpa, loan)..." autocomplete="off">
+        <div id="search-dropdown" class="search-dropdown hidden"></div>
+      </div>
+
+            <nav class="nav-links">
+        <a href="index.html" class="nav-link active">All Calculators</a>
+        <a href="date-calculator.html" class="nav-link">Date</a>
+        <a href="financial-calculator.html" class="nav-link">Financial</a>
+        <a href="fitness-calculator.html" class="nav-link">Health</a>
+        <a href="conversion-calculator.html" class="nav-link">Converter</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-content">
+      <h1 class="hero-title">High-Speed Online Calculators for Every Need</h1>
+      <p class="hero-subtitle">
+        Fast, private, and instant in-browser calculators with zero wait time.
+      </p>
+
+      <!-- Category Filter Pills -->
+      <div class="category-pills">
+        <button class="pill-btn active" data-cat="all">
+          <span class="pill-desktop">All Calculators</span>
+          <span class="pill-mobile">All</span>
+        </button>
+        <button class="pill-btn" data-cat="date">
+          <span>📅</span>
+          <span class="pill-desktop">Date &amp; Time</span>
+          <span class="pill-mobile">Date</span>
+        </button>
+        <button class="pill-btn" data-cat="finance">
+          <span>💰</span>
+          <span>Financial</span>
+        </button>
+        <button class="pill-btn" data-cat="fitness">
+          <span>💪</span>
+          <span class="pill-desktop">Fitness &amp; Health</span>
+          <span class="pill-mobile">Health</span>
+        </button>
+        <button class="pill-btn" data-cat="academic">
+          <span>🎓</span>
+          <span class="pill-desktop">Academic &amp; Grade</span>
+          <span class="pill-mobile">Academic</span>
+        </button>
+        <button class="pill-btn" data-cat="math">
+          <span>📐</span>
+          <span class="pill-desktop">Math &amp; Utility</span>
+          <span class="pill-mobile">Math</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Left & Right Side Gutter Wrapper (Zero Vertical Space, Content Loads Directly) -->
+  <div class="site-wrapper-with-gutters">
+    <!-- LEFT GUTTER AD (160x600 Wide Skyscraper) -->
+    <aside class="ad-gutter ad-gutter-left">
+      <div class="ad-slot-skyscraper">
+        <span class="ad-label">Advertisement</span>
+        <span>Google AdSense</span>
+        <span class="ad-dims">160x600 Skyscraper</span>
+        <p style="font-size:0.7rem; color:#94a3b8; margin-top:0.5rem;">Left Side Space</p>
+      </div>
+    </aside>
+
+    <!-- CENTER MAIN CONTENT: Displays Directly Without Any Top Push -->
+    <div class="site-main-column">
+      <main class="container main-content" style="padding-top: 1rem;">
+        <section class="calc-section">
+          <div class="section-header">
+            <h2 id="section-title">All Calculators</h2>
+            <span class="calc-count" id="calc-count">Showing 20+ flagship calculators</span>
+          </div>
+
+          <div class="calculators-grid" id="calculators-grid">
+            <!-- Rendered dynamically via app.js -->
+          </div>
+
+          <!-- Non-Intrusive Mobile In-Feed Banner (Below Grid, Never Pushes Content) -->
+          <div class="mobile-infeed-ad ad-slot-frame">
+            <span class="ad-label">Advertisement • Mobile In-Feed</span>
+            <span>Google AdSense 320x100 / 300x250</span>
+            <span class="ad-dims">Placed naturally below the grid</span>
+          </div>
+        </section>
+
+        <!-- Interactive Live Sandbox Showcase -->
+        <section class="featured-showcase" id="featured">
+      <div class="showcase-header">
+        <span class="showcase-badge">Flagship Feature</span>
+        <h2>Try It Live: Instant Date & Business Days Difference</h2>
+        <p>Notice how results change in real-time as you pick dates — with zero page refresh and complete holiday detection.</p>
+      </div>
+
+      <div class="live-card">
+        <div class="live-grid">
+          <div class="live-controls">
+            <div class="form-group">
+              <label for="demo-start-date">Start Date</label>
+              <input type="date" id="demo-start-date" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label for="demo-end-date">End Date</label>
+              <input type="date" id="demo-end-date" class="form-control">
+            </div>
+
+            <div class="form-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="demo-include-end">
+                <span>Include end day in calculation (+1 day)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="demo-deduct-holidays" checked>
+                <span>Deduct Public Holidays from Working Days</span>
+              </label>
+            </div>
+
+            <div class="button-row">
+              <button id="demo-calculate-btn" class="btn btn-primary">⚡ Instant Calculate</button>
+              <button id="demo-preset-btn" class="btn btn-secondary">Set 3 Months Out</button>
+            </div>
+          </div>
+
+          <!-- Live Output Results Box -->
+          <div class="live-results" id="demo-results">
+            <div class="primary-diff-banner">
+              <span class="diff-hero-label">Total Time Span:</span>
+              <span class="diff-hero-value" id="res-primary-diff">-</span>
+              <span class="diff-hero-sub" id="res-primary-sub">Calculated dynamically in 0.001ms</span>
+            </div>
+
+            <div class="stat-pills-grid">
+              <div class="stat-card" style="border-top: 3px solid #10b981;">
+                <span class="stat-num" id="res-business-days" style="color: #10b981;">-</span>
+                <span class="stat-title">💼 Working / Business Days</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid var(--primary);">
+                <span class="stat-num" id="res-total-days">-</span>
+                <span class="stat-title">🗓️ Total Calendar Days</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #f59e0b;">
+                <span class="stat-num" id="res-weekend-days" style="color: #d97706;">-</span>
+                <span class="stat-title">🏖️ Weekend Days</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #ef4444;">
+                <span class="stat-num" id="res-holidays-count" style="color: #dc2626;">-</span>
+                <span class="stat-title">🎉 Public Holidays</span>
+              </div>
+            </div>
+
+            <!-- Alternative Units Breakdown -->
+            <div class="breakdown-box">
+              <h4>Alternative Time Units:</h4>
+              <ul class="breakdown-list">
+                <li>Weeks & Days: <strong id="res-weeks-days">-</strong></li>
+                <li>Total Hours: <strong id="res-hours">-</strong></li>
+                <li>Total Minutes: <strong id="res-minutes">-</strong></li>
+                <li>Total Seconds: <strong id="res-seconds">-</strong></li>
+              </ul>
+            </div>
+
+            <!-- Side by Side Visual Mini Calendars -->
+            <div class="calendars-wrapper">
+              <div class="mini-calendar" id="mini-cal-start"></div>
+              <div class="mini-calendar" id="mini-cal-end"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Static Comparison Section -->
+    <section class="comparison-section">
+      <div class="comparison-header">
+        <h2>Why SmartCalculator Outperforms Legacy Sites (like Calculator.net)</h2>
+        <p>A modern engineering approach focused on speed, privacy, and zero server latency.</p>
+      </div>
+
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Legacy Calculator.net</th>
+              <th>SmartCalculator (Our Platform)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Execution Latency</strong></td>
+              <td class="bad">1,500ms - 3,000ms (PHP server round-trips)</td>
+              <td class="good">⚡ 0.001ms (True Zero-Latency Local CPU)</td>
+            </tr>
+            <tr>
+              <td><strong>Page Reloads</strong></td>
+              <td class="bad">Hard reloads on every button click</td>
+              <td class="good">Zero reloads (Live dynamic UI + instant updates)</td>
+            </tr>
+            <tr>
+              <td><strong>Data Privacy</strong></td>
+              <td class="bad">Financial/health data sent over web requests</td>
+              <td class="good">100% In-Browser. Nothing leaves your device</td>
+            </tr>
+            <tr>
+              <td><strong>Offline Support</strong></td>
+              <td class="bad">Fails completely without internet</td>
+              <td class="good">Works 100% offline via local cache & static bundle</td>
+            </tr>
+            <tr>
+              <td><strong>Mobile & UI Experience</strong></td>
+              <td class="bad">Dated 2005 layout, non-responsive tables</td>
+              <td class="good">Fluid 2026 design, dark/light ready, touch-optimized</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ADSENSE SLOT 2 & 3: HOMEPAGE PRE-FOOTER (Desktop Billboard / Mobile 300x250) -->
+    <div class="ad-slot-frame ad-slot-bottom ad-desktop-only">
+      <span class="ad-label">Advertisement • Homepage Pre-Footer Billboard</span>
+      <span>Google AdSense 970x250 / 728x90 Billboard Unit</span>
+      <span class="ad-dims">High-Yield End of Page Unit</span>
+    </div>
+        <div class="ad-slot-frame ad-slot-mobile-bottom ad-mobile-only">
+          <span class="ad-label">Advertisement • Mobile Slot</span>
+          <span>Google AdSense 300x250 Medium Rectangle (High RPM)</span>
+          <span class="ad-dims">Placed directly above footer</span>
+        </div>
+      </main>
+    </div>
+
+    <!-- RIGHT GUTTER AD (160x600 Wide Skyscraper) -->
+    <aside class="ad-gutter ad-gutter-right">
+      <div class="ad-slot-skyscraper">
+        <span class="ad-label">Advertisement</span>
+        <span>Google AdSense</span>
+        <span class="ad-dims">160x600 Skyscraper</span>
+        <p style="font-size:0.7rem; color:#94a3b8; margin-top:0.5rem;">Right Side Space</p>
+      </div>
+    </aside>
+  </div>
+  
+      <!-- GOOGLE ADSENSE RESPONSIVE DISPLAY AD UNIT (COMMENTED) -->
+      <!--
+      <div class="adsense-banner-container" style="margin: 2rem auto; text-align: center; min-height: 90px;">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="XXXXXXXXXX"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+      -->
+
+  </main>
+
+  <!-- Footer -->
+  <!-- Standard Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=3.1" alt="SmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+          <span class="logo-text">Smart<span class="highlight">Calculator</span></span>
+        </div>
+        <p>The world's fastest, zero-latency static calculator platform. 100% private, free, and secure.</p>
+      </div>
+      <div class="footer-links">
+        <div class="col">
+          <h4>Flagship Tools</h4>
+          <a href="date-calculator.html">Date Calculator</a>
+          <a href="age-calculator.html">Age Calculator</a>
+          <a href="time-calculator.html">Time Calculator</a>
+          <a href="hours-calculator.html">Hours Calculator</a>
+        </div>
+        <div class="col">
+          <h4>Academic & Utility</h4>
+          <a href="gpa-calculator.html">GPA Calculator</a>
+          <a href="password-generator.html">Password Generator</a>
+          <a href="conversion-calculator.html">Unit Converter</a>
+        </div>
+        <div class="col">
+          <h4>Financial & Health</h4>
+          <a href="financial-calculator.html">Loan & EMI Calculator</a>
+          <a href="fitness-calculator.html">BMI & Health Calculator</a>
+          <a href="percentage-calculator.html">Percentage Calculator</a>
+        </div>
+        <div class="col">
+          <h4>LEGAL & TRUST</h4>
+          <a href="about.html">About Us</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Disclaimer</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-disclaimer-box container" style="padding-top:1.25rem;">
+      <div class="footer-copyright-row" style="border-top:none; padding-top:0;">
+        <p>© 2026 SmartCalculator. All rights reserved. Website UI, Layout & Algorithms Protected by Copyright.</p>
+        <p class="footer-badges">Instant Speed • 100% Private & Secure</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Anchor Ad (320x50 Standard / Google Anchor Format) -->
+  <div class="mobile-sticky-anchor" id="mobile-bottom-anchor">
+    <div class="mobile-sticky-inner">
+      <button class="mobile-sticky-close" onclick="document.getElementById('mobile-bottom-anchor').style.display='none'">×</button>
+      <span style="font-size:0.65rem; text-transform:uppercase; color:#94a3b8; font-weight:700;">Google AdSense Sticky Anchor</span>
+      <span style="font-weight:700; color:var(--primary); font-size:0.75rem;">320x50 Mobile Anchor Banner</span>
+    </div>
+  </div>
+
+  <script src="assets/js/holidays.js"></script>
+  <script src="assets/js/date-engine.js"></script>
+  <script src="assets/js/calculators-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

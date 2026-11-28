@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Duration Calculator | SmartCalculator</title>
+  <meta name="description" content="Add or subtract hours, minutes, and seconds from any time or clock value with instant 0ms latency.">
+  <link rel="canonical" href="https://smartcalculator.com/time-calculator.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Standard & Google Search Favicon Suite -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/smartcalc-logo.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="manifest" href="site.webmanifest">
+  <style>
+    .page-hero {
+      background: #f8fafc;
+      padding: 1.25rem 0 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-title {
+      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.25rem;
+    }
+    .page-desc {
+      color: var(--text-muted);
+      max-width: 700px;
+      font-size: 0.95rem;
+    }
+    .time-stepper-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+    .time-unit-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.4rem;
+      text-align: center;
+    }
+    .time-unit-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+    .time-unit-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+    }
+    .time-unit-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .time-unit-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .time-unit-input {
+      width: 44px;
+      height: 28px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .quick-preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+    .chip-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Standard Global Header -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=3.1" alt="SmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+        <span class="logo-text">Smart<span class="highlight">Calculator</span></span>
+      </a>
+
+      <!-- Quick Search Bar -->
+      <div class="header-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="global-search" placeholder="Search 50+ instant calculators..." autocomplete="off">
+        <div id="search-dropdown" class="search-dropdown hidden"></div>
+      </div>
+
+            <nav class="nav-links">
+        <a href="index.html" class="nav-link">All Calculators</a>
+        <a href="date-calculator.html" class="nav-link active">Date</a>
+        <a href="financial-calculator.html" class="nav-link">Financial</a>
+        <a href="fitness-calculator.html" class="nav-link">Health</a>
+        <a href="conversion-calculator.html" class="nav-link">Converter</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-title">Time Duration Calculator</h1>
+      <p class="page-desc">Add or subtract hours, minutes, and seconds from any clock time with instant 0ms calculation.</p>
+    </div>
+  </section>
+
+  <!-- BALANCED 3-COLUMN AD & CONTENT ARCHITECTURE -->
+  <div class="site-wrapper-with-gutters" style="margin-top: 1.5rem;">
+    <!-- 1. LEFT SKYSCRAPER BANNER (160x600) -->
+    <aside class="ad-gutter ad-gutter-left">
+      <div class="ad-slot-skyscraper">
+        <span class="ad-label">Advertisement</span>
+        <span>Google AdSense</span>
+        <span class="ad-dims">160x600 Skyscraper</span>
+        <p style="font-size:0.7rem; color:#94a3b8; margin-top:0.5rem;">Left Side Space</p>
+      </div>
+    </aside>
+
+    <!-- 2. CENTER STAGE: TRIPLE PANEL (Inputs | Results | Other Calculators) -->
+    <div class="site-main-column">
+      <main class="container" style="padding-top: 0; padding-bottom: 3rem;">
+        <div class="stage-triple-grid">
+          <!-- Col 1: Time Controls -->
+          <div class="live-controls">
+            <h3 style="margin-bottom: 1rem; font-size: 1.15rem; color: var(--dark);">Time Operation Controls</h3>
+
+            <!-- Starting Clock Time -->
+            <div class="form-group">
+              <label>Starting Time (HH : MM : SS)</label>
+              <div class="time-stepper-grid">
+                <div class="time-unit-box">
+                  <span class="time-unit-label">Hours</span>
+                  <div class="time-unit-stepper">
+                    <button type="button" class="time-unit-btn" onclick="stepTime('t-h1', -1, 0, 999)">−</button>
+                    <input type="number" id="t-h1" class="time-unit-input" value="10" min="0">
+                    <button type="button" class="time-unit-btn" onclick="stepTime('t-h1', 1, 0, 999)">+</button>
+                  </div>
+                </div>
+                <div class="time-unit-box">
+                  <span class="time-unit-label">Minutes</span>
+                  <div class="time-unit-stepper">
+                    <button type="button" class="time-unit-btn" onclick="stepTime('t-m1', -5, 0, 59)">−</button>
+                    <input type="number" id="t-m1" class="time-unit-input" value="30" min="0" max="59">
+                    <button type="button" class="time-unit-btn" onclick="stepTime('t-m1', 5, 0, 59)">+</button>
+                  </div>
+                </div>
+                <div class="time-unit-box">
+                  <span class="time-unit-label">Seconds</span>
+                  <div class="time-unit-stepper">
+                    <button type="button" class="time-unit-btn" onclick="stepTime('t-s1', -10, 0, 59)">−</button>
+                    <input type="number" id="t-s1" class="time-unit-input" value="0" min="0" max="59">
+                    <button type="button" class="time-unit-btn" onclick="stepTime('t-s1', 10, 0, 59)">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="quick-preset-chips">
+                <button type="button" class="chip-btn" onclick="setInitialTimeNow()">Current Time</button>
+                <button type="button" class="chip-btn" onclick="setInitialTime(9, 0, 0)">9:00 AM</button>
+                <button type="button" class="chip-btn" onclick="setInitialTime(12, 0, 0)">12:00 PM</button>
+                <button type="button" class="chip-btn" onclick="setInitialTime(18, 30, 0)">6:30 PM</button>
+              </div>
+            </div>
+
+            <!-- Operation Selector -->
+            <div class="form-group" style="margin-top: 1.2rem;">
+              <label for="t-op">Arithmetic Operation</label>
+              <select id="t-op" class="form-control" style="font-weight: 700;">
+                <option value="add">➕ Add Duration to Time</option>
+                <option value="sub">➖ Subtract Duration from Time</option>
+              </select>
+            </div>
+
+            <!-- Time to Add/Subtract -->
+            <div class="form-group" style="margin-top: 1.2rem;">
+              <label>Duration to Add or Subtract</label>
+              <div class="time-stepper-grid">
+                <div class="time-unit-box">
+                  <span class="time-unit-label">Hours</span>
+                  <div class="time-unit-stepper">
+                    <button type="button" class="time-unit-btn" onclick="stepTime('t-h2', -1, 0, 999)">−</button>
+                    <input type="number" id="t-h2" class="time-unit-input" value="4" min="0">
+                    <button type="button" class="time-unit-btn" onclick="stepTime('t-h2', 1, 0, 999)">+</button>
+                  </div>
+                </div>
+                <div class="time-unit-box">
+                  <span class="time-unit-label">Minutes</span>
+                  <div class="time-unit-stepper">
+                    <button type="button" class="time-unit-btn" onclick="stepTime('t-m2', -5, 0, 59)">−</button>
+                    <input type="number" id="t-m2" class="time-unit-input" value="45" min="0" max="59">
+                    <button type="button" class="time-unit-btn" onclick="stepTime('t-m2', 5, 0, 59)">+</button>
+                  </div>
+                </div>
+                <div class="time-unit-box">
+                  <span class="time-unit-label">Seconds</span>
+                  <div class="time-unit-stepper">
+                    <button type="button" class="time-unit-btn" onclick="stepTime('t-s2', -10, 0, 59)">−</button>
+                    <input type="number" id="t-s2" class="time-unit-input" value="30" min="0" max="59">
+                    <button type="button" class="time-unit-btn" onclick="stepTime('t-s2', 10, 0, 59)">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="quick-preset-chips">
+                <button type="button" class="chip-btn" onclick="setDuration(0, 15, 0)">+15 min</button>
+                <button type="button" class="chip-btn" onclick="setDuration(0, 30, 0)">+30 min</button>
+                <button type="button" class="chip-btn" onclick="setDuration(1, 0, 0)">+1 hr</button>
+                <button type="button" class="chip-btn" onclick="setDuration(8, 0, 0)">+8 hrs</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 2: Results -->
+          <div class="live-results">
+            <div class="primary-diff-banner">
+              <span class="diff-hero-label">Resulting Clock Time:</span>
+              <span class="diff-hero-value" id="res-time-output">15:15:30</span>
+              <span class="diff-hero-sub" id="res-time-sub">3:15:30 PM (Same Day)</span>
+            </div>
+
+            <div class="stat-pills-grid">
+              <div class="stat-card" style="border-top: 3px solid var(--primary);">
+                <span class="stat-num" id="res-t-hours">15.26</span>
+                <span class="stat-title">Decimal Hours</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #10b981;">
+                <span class="stat-num" id="res-t-mins" style="color:#10b981;">915</span>
+                <span class="stat-title">Total Minutes</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #f59e0b;">
+                <span class="stat-num" id="res-t-secs" style="color:#d97706;">54,930</span>
+                <span class="stat-title">Total Seconds</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #06b6d4;">
+                <span class="stat-num" id="res-t-days" style="color:#0891b2;">0.64</span>
+                <span class="stat-title">Days Fraction</span>
+              </div>
+            </div>
+
+            <div class="breakdown-box" style="margin-top: 1.25rem;">
+              <h4>Format Breakdown:</h4>
+              <ul class="breakdown-list">
+                <li>12-Hour AM/PM: <strong id="res-12h">3:15:30 PM</strong></li>
+                <li>24-Hour Military: <strong id="res-24h">15:15:30</strong></li>
+                <li>Day Offset: <strong id="res-offset">Same Day</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Col 3: OTHER CALCULATORS -->
+          <div class="inline-other-calcs">
+            <div class="inline-other-calcs-title">
+              <span>Other Calculators</span>
+              <span class="sidebar-widget-badge">Quick Access</span>
+            </div>
+            <ul class="sidebar-calc-list">
+              <li class="sidebar-calc-item"><a href="date-calculator.html"><span class="sidebar-calc-icon">📅</span><span class="sidebar-calc-name">Date Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="age-calculator.html"><span class="sidebar-calc-icon">🎂</span><span class="sidebar-calc-name">Age Calculator</span></a></li>
+              <li class="sidebar-calc-item active"><a href="time-calculator.html"><span class="sidebar-calc-icon">⏱️</span><span class="sidebar-calc-name">Time Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="hours-calculator.html"><span class="sidebar-calc-icon">⏰</span><span class="sidebar-calc-name">Hours & Timesheet</span></a></li>
+              <li class="sidebar-calc-item"><a href="financial-calculator.html"><span class="sidebar-calc-icon">💰</span><span class="sidebar-calc-name">Loan & EMI</span></a></li>
+              <li class="sidebar-calc-item"><a href="percentage-calculator.html"><span class="sidebar-calc-icon">📊</span><span class="sidebar-calc-name">Percentage</span></a></li>
+              <li class="sidebar-calc-item"><a href="fitness-calculator.html"><span class="sidebar-calc-icon">🥗</span><span class="sidebar-calc-name">BMI & Calorie</span></a></li>
+              <li class="sidebar-calc-item"><a href="gpa-calculator.html"><span class="sidebar-calc-icon">🎓</span><span class="sidebar-calc-name">GPA Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="conversion-calculator.html"><span class="sidebar-calc-icon">🔄</span><span class="sidebar-calc-name">Unit Converter</span></a></li>
+              <li class="sidebar-calc-item"><a href="password-generator.html"><span class="sidebar-calc-icon">🔐</span><span class="sidebar-calc-name">Password Generator</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Billboard Banner -->
+        <div class="ad-slot-frame ad-slot-bottom ad-desktop-only" style="margin-top: 2rem;">
+          <span class="ad-label">Advertisement • Pre-Footer Billboard</span>
+          <span>Google AdSense 970x250 / 728x90 Billboard</span>
+          <span class="ad-dims">High-Yield End of Calculation Placement</span>
+        </div>
+      </main>
+    </div>
+
+    <!-- 3. RIGHT SKYSCRAPER BANNER (160x600) -->
+    <aside class="ad-gutter ad-gutter-right">
+      <div class="ad-slot-skyscraper">
+        <span class="ad-label">Advertisement</span>
+        <span>Google AdSense</span>
+        <span class="ad-dims">160x600 Skyscraper</span>
+        <p style="font-size:0.7rem; color:#94a3b8; margin-top:0.5rem;">Right Side Space</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Standard Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=3.1" alt="SmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+          <span class="logo-text">Smart<span class="highlight">Calculator</span></span>
+        </div>
+        <p>The world's fastest, zero-latency static calculator platform. 100% private, free, and secure.</p>
+      </div>
+      <div class="footer-links">
+        <div class="col">
+          <h4>Flagship Tools</h4>
+          <a href="date-calculator.html">Date Calculator</a>
+          <a href="age-calculator.html">Age Calculator</a>
+          <a href="time-calculator.html">Time Calculator</a>
+          <a href="hours-calculator.html">Hours Calculator</a>
+        </div>
+        <div class="col">
+          <h4>Academic & Utility</h4>
+          <a href="gpa-calculator.html">GPA Calculator</a>
+          <a href="password-generator.html">Password Generator</a>
+          <a href="conversion-calculator.html">Unit Converter</a>
+        </div>
+        <div class="col">
+          <h4>Financial & Health</h4>
+          <a href="financial-calculator.html">Loan & EMI Calculator</a>
+          <a href="fitness-calculator.html">BMI & Health Calculator</a>
+          <a href="percentage-calculator.html">Percentage Calculator</a>
+        </div>
+        <div class="col">
+          <h4>LEGAL & TRUST</h4>
+          <a href="about.html">About Us</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Disclaimer</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-disclaimer-box container" style="padding-top:1.25rem;">
+      <div class="footer-copyright-row" style="border-top:none; padding-top:0;">
+        <p>© 2026 SmartCalculator. All rights reserved. Website UI, Layout & Algorithms Protected by Copyright.</p>
+        <p class="footer-badges">Instant Speed • 100% Private & Secure</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Anchor -->
+  <div class="mobile-sticky-anchor" id="mobile-bottom-anchor">
+    <div class="mobile-sticky-inner">
+      <button class="mobile-sticky-close" onclick="document.getElementById('mobile-bottom-anchor').style.display='none'">×</button>
+      <span style="font-size:0.65rem; text-transform:uppercase; color:#94a3b8; font-weight:700;">Google AdSense Sticky Anchor</span>
+      <span style="font-weight:700; color:var(--primary); font-size:0.75rem;">320x50 Mobile Anchor Banner</span>
+    </div>
+  </div>
+
+  <script src="assets/js/calculators-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function stepTime(id, delta, min, max) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      let val = (parseInt(el.value, 10) || 0) + delta;
+      if (val < min) val = min;
+      if (val > max) val = max;
+      el.value = val;
+      computeTime();
+    }
+
+    function setInitialTimeNow() {
+      const d = new Date();
+      document.getElementById('t-h1').value = d.getHours();
+      document.getElementById('t-m1').value = d.getMinutes();
+      document.getElementById('t-s1').value = d.getSeconds();
+      computeTime();
+    }
+
+    function setInitialTime(h, m, s) {
+      document.getElementById('t-h1').value = h;
+      document.getElementById('t-m1').value = m;
+      document.getElementById('t-s1').value = s;
+      computeTime();
+    }
+
+    function setDuration(h, m, s) {
+      document.getElementById('t-h2').value = h;
+      document.getElementById('t-m2').value = m;
+      document.getElementById('t-s2').value = s;
+      computeTime();
+    }
+
+    function computeTime() {
+      const h1 = parseInt(document.getElementById("t-h1").value, 10) || 0;
+      const m1 = parseInt(document.getElementById("t-m1").value, 10) || 0;
+      const s1 = parseInt(document.getElementById("t-s1").value, 10) || 0;
+
+      const op = document.getElementById("t-op").value;
+
+      const h2 = parseInt(document.getElementById("t-h2").value, 10) || 0;
+      const m2 = parseInt(document.getElementById("t-m2").value, 10) || 0;
+      const s2 = parseInt(document.getElementById("t-s2").value, 10) || 0;
+
+      let totalSec1 = h1 * 3600 + m1 * 60 + s1;
+      let totalSec2 = h2 * 3600 + m2 * 60 + s2;
+
+      let resultSec = op === "add" ? (totalSec1 + totalSec2) : (totalSec1 - totalSec2);
+
+      let dayOffset = "";
+      if (resultSec < 0) {
+        const daysBack = Math.ceil(Math.abs(resultSec) / 86400);
+        resultSec += daysBack * 86400;
+        dayOffset = `-${daysBack} Day(s) Prior`;
+      } else if (resultSec >= 86400) {
+        const daysAhead = Math.floor(resultSec / 86400);
+        resultSec = resultSec % 86400;
+        dayOffset = `+${daysAhead} Day(s) Next`;
+      } else {
+        dayOffset = "Same Day";
+      }
+
+      const resH = Math.floor(resultSec / 3600);
+      const resM = Math.floor((resultSec % 3600) / 60);
+      const resS = resultSec % 60;
+
+      const time24 = `${pad2(resH)}:${pad2(resM)}:${pad2(resS)}`;
+      
+      const ampm = resH >= 12 ? "PM" : "AM";
+      const h12 = resH % 12 || 12;
+      const time12 = `${h12}:${pad2(resM)}:${pad2(resS)} ${ampm}`;
+
+      document.getElementById("res-time-output").textContent = time24;
+      document.getElementById("res-time-sub").textContent = `${time12} (${dayOffset})`;
+      
+      const decimalH = resultSec / 3600;
+      document.getElementById("res-t-hours").textContent = decimalH.toFixed(2);
+      document.getElementById("res-t-mins").textContent = Math.floor(resultSec / 60).toLocaleString();
+      document.getElementById("res-t-secs").textContent = resultSec.toLocaleString();
+      document.getElementById("res-t-days").textContent = (resultSec / 86400).toFixed(2);
+
+      document.getElementById("res-12h").textContent = time12;
+      document.getElementById("res-24h").textContent = time24;
+      document.getElementById("res-offset").textContent = dayOffset;
+    }
+
+    ["t-h1", "t-m1", "t-s1", "t-h2", "t-m2", "t-s2"].forEach(id => {
+      document.getElementById(id).addEventListener("input", computeTime);
+    });
+    document.getElementById("t-op").addEventListener("change", computeTime);
+
+    computeTime();
+  </script>
+</body>
+</html>

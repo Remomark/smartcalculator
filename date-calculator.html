@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Calculator - Days Between Dates & Business Days | SmartCalculator</title>
+  <meta name="description" content="Calculate exact days between two dates in days, weeks, months, business days and detected public holidays. 0ms latency, 100% in-browser.">
+  <link rel="canonical" href="https://smartcalculator.com/date-calculator.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Standard & Google Search Favicon Suite -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/smartcalc-logo.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="manifest" href="site.webmanifest">
+  <style>
+    .page-hero {
+      background: #f8fafc;
+      padding: 1.25rem 0 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-title {
+      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.25rem;
+    }
+    .page-desc {
+      color: var(--text-muted);
+      max-width: 700px;
+      font-size: 0.95rem;
+    }
+    .calc-block {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--border);
+    }
+    .calc-block-header {
+      margin-bottom: 1.25rem;
+    }
+    .calc-block-header h2 {
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .calc-block-header p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .holiday-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .holiday-tag {
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+  </style>
+
+<!-- ========================================================================= -->
+<!-- GOOGLE SEARCH CONSOLE & SITE VERIFICATION                                 -->
+<!-- ========================================================================= -->
+<!-- <meta name="google-site-verification" content="YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_TOKEN" /> -->
+
+<!-- ========================================================================= -->
+<!-- GOOGLE ANALYTICS 4 (GA4)                                                  -->
+<!-- ========================================================================= -->
+<!--
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+-->
+
+<!-- ========================================================================= -->
+<!-- GOOGLE ADSENSE SCRIPT                                                     -->
+<!-- ========================================================================= -->
+<!--
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+     crossorigin="anonymous"></script>
+-->
+</head>
+<body>
+  <!-- Standard Global Header -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=3.1" alt="SmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+        <span class="logo-text">Smart<span class="highlight">Calculator</span></span>
+      </a>
+
+      <!-- Quick Search Bar -->
+      <div class="header-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="global-search" placeholder="Search 50+ instant calculators..." autocomplete="off">
+        <div id="search-dropdown" class="search-dropdown hidden"></div>
+      </div>
+
+            <nav class="nav-links">
+        <a href="index.html" class="nav-link">All Calculators</a>
+        <a href="date-calculator.html" class="nav-link active">Date</a>
+        <a href="financial-calculator.html" class="nav-link">Financial</a>
+        <a href="fitness-calculator.html" class="nav-link">Health</a>
+        <a href="conversion-calculator.html" class="nav-link">Converter</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-title">Date & Business Days Calculator</h1>
+      <p class="page-desc">Calculate exact days between two dates, exclude weekends & public holidays, or add/subtract days to find a target future date.</p>
+    </div>
+  </section>
+
+  <!-- BALANCED SYMMETRICAL 3-COLUMN AD & CONTENT ARCHITECTURE -->
+  <div class="site-wrapper-with-gutters" style="margin-top: 1.5rem;">
+    <!-- 1. LEFT SKYSCRAPER BANNER (160x600 - Single Clean Unit) -->
+    <aside class="ad-gutter ad-gutter-left">
+      <div class="ad-slot-skyscraper">
+        <span class="ad-label">Advertisement</span>
+        <span>Google AdSense</span>
+        <span class="ad-dims">160x600 Skyscraper</span>
+        <p style="font-size:0.7rem; color:#94a3b8; margin-top:0.5rem;">Left Side Space</p>
+      </div>
+    </aside>
+
+    <!-- 2. CENTER STAGE: TRIPLE PANEL (Choose Dates | Results & Calendar | Other Calculators) -->
+    <div class="site-main-column">
+      <main class="container" style="padding-top: 0; padding-bottom: 3rem;">
+        <div class="calc-block-header">
+          <h2>1. Days & Business Days Between Two Dates</h2>
+          <p>Calculates calendar days, business days, weekend days, and official holidays.</p>
+        </div>
+
+        <!-- 3-COLUMNS: CONTROLS | RESULTS | OTHER CALCULATORS (SIDE-BY-SIDE) -->
+        <div class="stage-triple-grid">
+          <!-- Col 1: Choose Dates Form -->
+          <div class="live-controls">
+            <h3 style="margin-bottom: 0.75rem; font-size: 1.05rem; color: var(--dark);">Choose Dates</h3>
+            
+            <div class="form-group">
+              <label for="date-start">Start Date</label>
+              <input type="date" id="date-start" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label for="date-end">End Date</label>
+              <input type="date" id="date-end" class="form-control">
+            </div>
+
+            <div class="form-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="date-include-end">
+                <span>Include end day in calculation (+1 day)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="date-deduct-holidays" checked>
+                <span>Exclude Public Holidays from Business Days</span>
+              </label>
+            </div>
+
+            <div class="button-row">
+              <button id="date-calculate-btn" class="btn btn-primary">⚡ Calculate</button>
+              <button id="date-swap-btn" class="btn btn-secondary">Swap Dates</button>
+            </div>
+          </div>
+
+          <!-- Col 2: Calculation Results & Visual Calendars -->
+          <div class="live-results">
+            <!-- Hero Banner -->
+            <div class="primary-diff-banner">
+              <span class="diff-hero-label">Total Time Span:</span>
+              <span class="diff-hero-value" id="res-calc-summary">-</span>
+              <span class="diff-hero-sub" id="res-calc-sub-summary">Calculated dynamically in 0.001ms</span>
+            </div>
+
+            <!-- Metric Stat Cards -->
+            <div class="stat-pills-grid">
+              <div class="stat-card" style="border-top: 3px solid #10b981;">
+                <span class="stat-num" id="res-calc-business" style="color: #10b981;">-</span>
+                <span class="stat-title">💼 Working / Business Days</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid var(--primary);">
+                <span class="stat-num" id="res-calc-total-days">-</span>
+                <span class="stat-title">🗓️ Total Calendar Days</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #f59e0b;">
+                <span class="stat-num" id="res-calc-weekend" style="color: #d97706;">-</span>
+                <span class="stat-title">🏖️ Weekend Days</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #ef4444;">
+                <span class="stat-num" id="res-calc-holidays-count" style="color: #dc2626;">-</span>
+                <span class="stat-title">🎉 Public Holidays</span>
+              </div>
+            </div>
+
+            <!-- Visual Progress Bar -->
+            <div class="day-composition-box">
+              <div class="day-bar-title">
+                <span>Day Breakdown (% of total span):</span>
+                <span id="res-composition-percent" style="font-family: var(--font-mono); color: var(--primary);"></span>
+              </div>
+              <div class="day-progress-bar">
+                <div id="bar-business" class="bar-segment-business" style="width: 70%;"></div>
+                <div id="bar-weekend" class="bar-segment-weekend" style="width: 25%;"></div>
+                <div id="bar-holiday" class="bar-segment-holiday" style="width: 5%;"></div>
+              </div>
+              <div class="day-legend-row">
+                <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> Business Days</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> Weekend Days</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> Holidays</div>
+              </div>
+            </div>
+
+            <!-- Dynamic Holiday Detection Box -->
+            <div id="holidays-box" class="holiday-detect-card" style="display:none;">
+              <div class="holiday-detect-title">
+                <span>🔔 Official Public Holidays in this Range</span>
+                <span id="holidays-badge-count" style="font-size:0.75rem; background:#fee2e2; padding:0.15rem 0.45rem; border-radius:4px;">0</span>
+              </div>
+              <div id="holidays-list" class="holiday-detect-list"></div>
+            </div>
+
+            <!-- Alternative Units Breakdown -->
+            <div class="breakdown-box">
+              <h4>Alternative Units:</h4>
+              <ul class="breakdown-list">
+                <li>Weeks & Days: <strong id="res-calc-weeks">-</strong></li>
+                <li>Total Hours: <strong id="res-calc-hours">-</strong></li>
+                <li>Total Minutes: <strong id="res-calc-minutes">-</strong></li>
+                <li>Total Seconds: <strong id="res-calc-seconds">-</strong></li>
+              </ul>
+            </div>
+
+            <!-- Side by Side Visual Calendars -->
+            <div class="calendars-wrapper">
+              <div class="mini-calendar" id="date-cal-start"></div>
+              <div class="mini-calendar" id="date-cal-end"></div>
+            </div>
+          </div>
+
+          <!-- Col 3: OTHER CALCULATORS (Placed Directly on the Right Side of the Result Card) -->
+          <div class="inline-other-calcs">
+            <div class="inline-other-calcs-title">
+              <span>Other Calculators</span>
+              <span class="sidebar-widget-badge">Quick Access</span>
+            </div>
+            <ul class="sidebar-calc-list">
+              <li class="sidebar-calc-item active"><a href="date-calculator.html"><span class="sidebar-calc-icon">📅</span><span class="sidebar-calc-name">Date Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="age-calculator.html"><span class="sidebar-calc-icon">🎂</span><span class="sidebar-calc-name">Age Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="time-calculator.html"><span class="sidebar-calc-icon">⏱️</span><span class="sidebar-calc-name">Time Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="hours-calculator.html"><span class="sidebar-calc-icon">⏰</span><span class="sidebar-calc-name">Hours & Timesheet</span></a></li>
+              <li class="sidebar-calc-item"><a href="financial-calculator.html"><span class="sidebar-calc-icon">💰</span><span class="sidebar-calc-name">Loan & EMI</span></a></li>
+              <li class="sidebar-calc-item"><a href="percentage-calculator.html"><span class="sidebar-calc-icon">📊</span><span class="sidebar-calc-name">Percentage</span></a></li>
+              <li class="sidebar-calc-item"><a href="fitness-calculator.html"><span class="sidebar-calc-icon">🥗</span><span class="sidebar-calc-name">BMI & Calorie</span></a></li>
+              <li class="sidebar-calc-item"><a href="gpa-calculator.html"><span class="sidebar-calc-icon">🎓</span><span class="sidebar-calc-name">GPA Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="conversion-calculator.html"><span class="sidebar-calc-icon">🔄</span><span class="sidebar-calc-name">Unit Converter</span></a></li>
+              <li class="sidebar-calc-item"><a href="password-generator.html"><span class="sidebar-calc-icon">🔐</span><span class="sidebar-calc-name">Password Generator</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tool 2: Add or Subtract Days Tool -->
+        <section class="calc-block">
+          <div class="calc-block-header">
+            <h2>2. Add or Subtract Days from a Date</h2>
+            <p>Quickly find what exact calendar date it will be after adding or subtracting days.</p>
+          </div>
+
+          <div class="live-grid">
+            <div class="live-controls">
+              <h3 style="margin-bottom: 0.75rem; font-size: 1.05rem; color: var(--dark);">Date Math Tool</h3>
+
+              <div class="form-group">
+                <label for="math-base-date">Start Date</label>
+                <input type="date" id="math-base-date" class="form-control">
+              </div>
+
+              <div class="form-group">
+                <label for="math-operation">Operation</label>
+                <select id="math-operation" class="form-control">
+                  <option value="add">Add (+)</option>
+                  <option value="subtract">Subtract (-)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="math-days">Number of Days</label>
+                <input type="number" id="math-days" class="form-control" value="45" min="1" max="100000">
+              </div>
+
+              <div class="button-row">
+                <button id="math-calc-btn" class="btn btn-primary">⚡ Compute Target Date</button>
+              </div>
+            </div>
+
+            <div class="live-results">
+              <div class="result-headline">
+                <span class="res-label">Calculated Date:</span>
+                <span class="res-highlight" id="math-result-date">-</span>
+              </div>
+
+              <div class="stat-pills-grid" style="grid-template-columns: 1fr;">
+                <div class="stat-card">
+                  <span class="stat-num" id="math-result-dayname" style="font-size: 1.25rem;">-</span>
+                  <span class="stat-title">Day of the Week</span>
+                </div>
+              </div>
+
+              <div class="calendars-wrapper" style="grid-template-columns: 1fr; max-width: 250px;">
+                <div class="mini-calendar" id="math-cal-target"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Pre-Footer Banner (Preserved as requested) -->
+        <div class="ad-slot-frame ad-slot-bottom ad-desktop-only">
+          <span class="ad-label">Advertisement • Pre-Footer Billboard</span>
+          <span>Google AdSense 970x250 / 728x90 Billboard</span>
+          <span class="ad-dims">High-Yield End of Calculation Placement</span>
+        </div>
+      </main>
+    </div>
+
+    <!-- 3. RIGHT SKYSCRAPER BANNER (160x600 - Perfectly Balanced with Left Banner) -->
+    <aside class="ad-gutter ad-gutter-right">
+      <div class="ad-slot-skyscraper">
+        <span class="ad-label">Advertisement</span>
+        <span>Google AdSense</span>
+        <span class="ad-dims">160x600 Skyscraper</span>
+        <p style="font-size:0.7rem; color:#94a3b8; margin-top:0.5rem;">Right Side Space</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Standard Global Footer -->
+  <!-- Standard Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=3.1" alt="SmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+          <span class="logo-text">Smart<span class="highlight">Calculator</span></span>
+        </div>
+        <p>The world's fastest, zero-latency static calculator platform. 100% private, free, and secure.</p>
+      </div>
+      <div class="footer-links">
+        <div class="col">
+          <h4>Flagship Tools</h4>
+          <a href="date-calculator.html">Date Calculator</a>
+          <a href="age-calculator.html">Age Calculator</a>
+          <a href="time-calculator.html">Time Calculator</a>
+          <a href="hours-calculator.html">Hours Calculator</a>
+        </div>
+        <div class="col">
+          <h4>Academic & Utility</h4>
+          <a href="gpa-calculator.html">GPA Calculator</a>
+          <a href="password-generator.html">Password Generator</a>
+          <a href="conversion-calculator.html">Unit Converter</a>
+        </div>
+        <div class="col">
+          <h4>Financial & Health</h4>
+          <a href="financial-calculator.html">Loan & EMI Calculator</a>
+          <a href="fitness-calculator.html">BMI & Health Calculator</a>
+          <a href="percentage-calculator.html">Percentage Calculator</a>
+        </div>
+        <div class="col">
+          <h4>LEGAL & TRUST</h4>
+          <a href="about.html">About Us</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Disclaimer</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-disclaimer-box container" style="padding-top:1.25rem;">
+      <div class="footer-copyright-row" style="border-top:none; padding-top:0;">
+        <p>© 2026 SmartCalculator. All rights reserved. Website UI, Layout & Algorithms Protected by Copyright.</p>
+        <p class="footer-badges">Instant Speed • 100% Private & Secure</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Anchor -->
+  <div class="mobile-sticky-anchor" id="mobile-bottom-anchor">
+    <div class="mobile-sticky-inner">
+      <button class="mobile-sticky-close" onclick="document.getElementById('mobile-bottom-anchor').style.display='none'">×</button>
+      <span style="font-size:0.65rem; text-transform:uppercase; color:#94a3b8; font-weight:700;">Google AdSense Sticky Anchor</span>
+      <span style="font-weight:700; color:var(--primary); font-size:0.75rem;">320x50 Mobile Anchor Banner</span>
+    </div>
+  </div>
+
+  <script src="assets/js/holidays.js"></script>
+  <script src="assets/js/date-engine.js"></script>
+  <script src="assets/js/calculators-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Tool 1: Days Between Dates
+    const dStart = document.getElementById("date-start");
+    const dEnd = document.getElementById("date-end");
+    const dInc = document.getElementById("date-include-end");
+    const dDed = document.getElementById("date-deduct-holidays");
+    const dSwap = document.getElementById("date-swap-btn");
+
+    const today = new Date();
+    const future = new Date();
+    future.setDate(today.getDate() + 90);
+
+    dStart.value = today.toISOString().split("T")[0];
+    dEnd.value = future.toISOString().split("T")[0];
+
+    function calculateDiff() {
+      if (!dStart.value || !dEnd.value) return;
+      const res = DateEngine.calculateDiff(dStart.value, dEnd.value, {
+        includeEnd: dInc.checked,
+        deductHolidays: dDed.checked
+      });
+
+      document.getElementById("res-calc-summary").textContent = res.summaryText;
+      document.getElementById("res-calc-sub-summary").textContent = `Equivalent to ${res.totalDays.toLocaleString()} calendar days`;
+      document.getElementById("res-calc-total-days").textContent = res.totalDays.toLocaleString();
+      document.getElementById("res-calc-business").textContent = res.businessDays.toLocaleString();
+      document.getElementById("res-calc-weekend").textContent = res.weekendDays.toLocaleString();
+      document.getElementById("res-calc-holidays-count").textContent = res.detectedHolidays.length;
+
+      // Update Visual Progress Bar
+      const totalSpan = res.totalDays || 1;
+      const bPct = Math.round((res.businessDays / totalSpan) * 100);
+      const wPct = Math.round((res.weekendDays / totalSpan) * 100);
+      const hPct = Math.max(0, 100 - bPct - wPct);
+
+      document.getElementById("bar-business").style.width = `${bPct}%`;
+      document.getElementById("bar-weekend").style.width = `${wPct}%`;
+      document.getElementById("bar-holiday").style.width = `${hPct}%`;
+      document.getElementById("res-composition-percent").textContent = `${bPct}% Work / ${wPct}% Weekend`;
+
+      document.getElementById("res-calc-weeks").textContent = `${res.weeks} weeks and ${res.leftoverDaysFromWeeks} days`;
+      document.getElementById("res-calc-hours").textContent = res.totalHours.toLocaleString() + ' hrs';
+      document.getElementById("res-calc-minutes").textContent = res.totalMinutes.toLocaleString() + ' mins';
+      document.getElementById("res-calc-seconds").textContent = res.totalSeconds.toLocaleString() + ' secs';
+
+      const holBox = document.getElementById("holidays-box");
+      const holList = document.getElementById("holidays-list");
+      const holBadge = document.getElementById("holidays-badge-count");
+
+      if (res.detectedHolidays.length > 0) {
+        holBadge.textContent = `${res.detectedHolidays.length} Detected`;
+        holList.innerHTML = res.detectedHolidays.map(h => `
+          <div class="holiday-row-item">
+            <span class="holiday-row-name">🎉 ${h.name}</span>
+            <span class="holiday-row-date">${h.date}</span>
+          </div>
+        `).join('');
+        holBox.style.display = "block";
+      } else {
+        holBox.style.display = "none";
+      }
+
+      document.getElementById("date-cal-start").innerHTML = DateEngine.renderMiniCalendar(dStart.value, true);
+      document.getElementById("date-cal-end").innerHTML = DateEngine.renderMiniCalendar(dEnd.value, true);
+    }
+
+    dStart.addEventListener("input", calculateDiff);
+    dEnd.addEventListener("input", calculateDiff);
+    dInc.addEventListener("change", calculateDiff);
+    dDed.addEventListener("change", calculateDiff);
+    document.getElementById("date-calculate-btn").addEventListener("click", calculateDiff);
+
+    dSwap.addEventListener("click", () => {
+      const temp = dStart.value;
+      dStart.value = dEnd.value;
+      dEnd.value = temp;
+      calculateDiff();
+    });
+
+    calculateDiff();
+
+    // Tool 2: Add or Subtract Days
+    const mathBase = document.getElementById("math-base-date");
+    const mathOp = document.getElementById("math-operation");
+    const mathDays = document.getElementById("math-days");
+
+    mathBase.value = today.toISOString().split("T")[0];
+
+    function calculateDateMath() {
+      if (!mathBase.value || !mathDays.value) return;
+      const days = parseInt(mathDays.value, 10) * (mathOp.value === 'subtract' ? -1 : 1);
+      const targetDate = DateEngine.addDays(mathBase.value, days);
+
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById("math-result-date").textContent = targetDate.toLocaleDateString('en-US', options);
+      document.getElementById("math-result-dayname").textContent = targetDate.toLocaleDateString('en-US', { weekday: 'long' });
+      document.getElementById("math-cal-target").innerHTML = DateEngine.renderMiniCalendar(targetDate, true);
+    }
+
+    mathBase.addEventListener("input", calculateDateMath);
+    mathOp.addEventListener("change", calculateDateMath);
+    mathDays.addEventListener("input", calculateDateMath);
+    document.getElementById("math-calc-btn").addEventListener("click", calculateDateMath);
+
+    calculateDateMath();
+  </script>
+</body>
+</html>

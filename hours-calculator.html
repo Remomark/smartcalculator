@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work Hours & Timesheet Calculator | SmartCalculator</title>
+  <meta name="description" content="Calculate daily and weekly work hours, lunch break deductions, gross pay, and overtime with instant 0ms calculation.">
+  <link rel="canonical" href="https://smartcalculator.com/hours-calculator.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Standard & Google Search Favicon Suite -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/smartcalc-logo.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="manifest" href="site.webmanifest">
+  <style>
+    .page-hero {
+      background: #f8fafc;
+      padding: 1.25rem 0 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-title {
+      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.25rem;
+    }
+    .page-desc {
+      color: var(--text-muted);
+      max-width: 700px;
+      font-size: 0.95rem;
+    }
+    .quick-preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+    .chip-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Standard Global Header -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=3.1" alt="SmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+        <span class="logo-text">Smart<span class="highlight">Calculator</span></span>
+      </a>
+
+      <!-- Quick Search Bar -->
+      <div class="header-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="global-search" placeholder="Search 50+ instant calculators..." autocomplete="off">
+        <div id="search-dropdown" class="search-dropdown hidden"></div>
+      </div>
+
+            <nav class="nav-links">
+        <a href="index.html" class="nav-link">All Calculators</a>
+        <a href="date-calculator.html" class="nav-link active">Date</a>
+        <a href="financial-calculator.html" class="nav-link">Financial</a>
+        <a href="fitness-calculator.html" class="nav-link">Health</a>
+        <a href="conversion-calculator.html" class="nav-link">Converter</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-title">Work Hours & Timesheet Calculator</h1>
+      <p class="page-desc">Calculate daily and weekly work hours, lunch break deductions, gross pay, and overtime with instant 0ms calculation.</p>
+    </div>
+  </section>
+
+  <!-- BALANCED 3-COLUMN AD & CONTENT ARCHITECTURE -->
+  <div class="site-wrapper-with-gutters" style="margin-top: 1.5rem;">
+    <!-- 1. LEFT SKYSCRAPER BANNER (160x600) -->
+    <aside class="ad-gutter ad-gutter-left">
+      <div class="ad-slot-skyscraper">
+        <span class="ad-label">Advertisement</span>
+        <span>Google AdSense</span>
+        <span class="ad-dims">160x600 Skyscraper</span>
+        <p style="font-size:0.7rem; color:#94a3b8; margin-top:0.5rem;">Left Side Space</p>
+      </div>
+    </aside>
+
+    <!-- 2. CENTER STAGE: TRIPLE PANEL (Inputs | Results | Other Calculators) -->
+    <div class="site-main-column">
+      <main class="container" style="padding-top: 0; padding-bottom: 3rem;">
+        <div class="stage-triple-grid">
+          <!-- Col 1: Shift Details -->
+          <div class="live-controls">
+            <h3 style="margin-bottom: 1rem; font-size: 1.15rem; color: var(--dark);">Shift & Pay Parameters</h3>
+
+            <div class="form-group">
+              <label for="shift-start">Shift Start Time</label>
+              <input type="time" id="shift-start" class="form-control" value="09:00">
+            </div>
+
+            <div class="form-group" style="margin-top: 1rem;">
+              <label for="shift-end">Shift End Time</label>
+              <input type="time" id="shift-end" class="form-control" value="17:30">
+              <div class="quick-preset-chips">
+                <button type="button" class="chip-btn" onclick="setShift('09:00', '17:00', 30)">9 to 5</button>
+                <button type="button" class="chip-btn" onclick="setShift('08:00', '16:30', 30)">8 to 4:30</button>
+                <button type="button" class="chip-btn" onclick="setShift('08:30', '17:00', 45)">8:30 to 5</button>
+                <button type="button" class="chip-btn" onclick="setShift('10:00', '18:30', 30)">10 to 6:30</button>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 1rem;">
+              <label for="shift-break">Break / Lunch Deduction (Minutes)</label>
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" onclick="stepVal('shift-break', -15, 0, 300)">−</button>
+                <input type="number" id="shift-break" class="form-control stepper-input" value="30" min="0" step="5">
+                <button type="button" class="stepper-btn" onclick="stepVal('shift-break', 15, 0, 300)">+</button>
+              </div>
+              <div class="quick-preset-chips">
+                <button type="button" class="chip-btn" onclick="setVal('shift-break', 0)">0 min</button>
+                <button type="button" class="chip-btn" onclick="setVal('shift-break', 30)">30 min</button>
+                <button type="button" class="chip-btn" onclick="setVal('shift-break', 45)">45 min</button>
+                <button type="button" class="chip-btn" onclick="setVal('shift-break', 60)">60 min</button>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 1rem;">
+              <label for="shift-rate">Hourly Pay Rate ($ / ₹)</label>
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" onclick="stepVal('shift-rate', -2.5, 0, 10000)">−</button>
+                <input type="number" id="shift-rate" class="form-control stepper-input" value="25.00" min="0" step="1" style="width:110px;">
+                <button type="button" class="stepper-btn" onclick="stepVal('shift-rate', 2.5, 0, 10000)">+</button>
+              </div>
+            </div>
+
+            <div class="button-row" style="margin-top: 1.25rem;">
+              <button id="calc-hours-btn" class="btn btn-primary" style="flex:1;">⚡ Compute Hours</button>
+              <button type="button" class="btn btn-secondary" onclick="resetShift()">Reset</button>
+            </div>
+          </div>
+
+          <!-- Col 2: Results -->
+          <div class="live-results">
+            <div class="primary-diff-banner">
+              <span class="diff-hero-label">Net Payable Work Time:</span>
+              <span class="diff-hero-value" id="res-hours-summary">8 Hours 0 Minutes</span>
+              <span class="diff-hero-sub" id="res-hours-sub">30-minute unpaid break deducted</span>
+            </div>
+
+            <div class="stat-pills-grid">
+              <div class="stat-card" style="border-top: 3px solid var(--primary);">
+                <span class="stat-num" id="res-decimal-hours">8.00</span>
+                <span class="stat-title">Decimal Hours</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #10b981;">
+                <span class="stat-num" id="res-gross-pay" style="color:#10b981;">$200.00</span>
+                <span class="stat-title">Estimated Gross Pay</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #f59e0b;">
+                <span class="stat-num" id="res-total-mins" style="color:#d97706;">480</span>
+                <span class="stat-title">Net Work Minutes</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #ef4444;">
+                <span class="stat-num" id="res-break-deducted" style="color:#ef4444;">30 min</span>
+                <span class="stat-title">Break Deducted</span>
+              </div>
+            </div>
+
+            <div class="breakdown-box" style="margin-top: 1.25rem;">
+              <h4>Shift Timesheet Details:</h4>
+              <ul class="breakdown-list">
+                <li>Total Gross Span (Door-to-Door): <strong id="res-gross-span">8 Hours 30 Minutes</strong></li>
+                <li>Regular Hours (≤ 8 hrs): <strong id="res-regular-hrs">8.00 hrs ($200.00)</strong></li>
+                <li>Overtime Hours (> 8 hrs): <strong id="res-overtime-hrs">0.00 hrs ($0.00 @ 1.5x)</strong></li>
+                <li>Weekly Projection (5 Days): <strong id="res-weekly-pay">$1,000.00 (40.00 hrs)</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Col 3: OTHER CALCULATORS -->
+          <div class="inline-other-calcs">
+            <div class="inline-other-calcs-title">
+              <span>Other Calculators</span>
+              <span class="sidebar-widget-badge">Quick Access</span>
+            </div>
+            <ul class="sidebar-calc-list">
+              <li class="sidebar-calc-item"><a href="date-calculator.html"><span class="sidebar-calc-icon">📅</span><span class="sidebar-calc-name">Date Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="age-calculator.html"><span class="sidebar-calc-icon">🎂</span><span class="sidebar-calc-name">Age Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="time-calculator.html"><span class="sidebar-calc-icon">⏱️</span><span class="sidebar-calc-name">Time Calculator</span></a></li>
+              <li class="sidebar-calc-item active"><a href="hours-calculator.html"><span class="sidebar-calc-icon">⏰</span><span class="sidebar-calc-name">Hours & Timesheet</span></a></li>
+              <li class="sidebar-calc-item"><a href="financial-calculator.html"><span class="sidebar-calc-icon">💰</span><span class="sidebar-calc-name">Loan & EMI</span></a></li>
+              <li class="sidebar-calc-item"><a href="percentage-calculator.html"><span class="sidebar-calc-icon">📊</span><span class="sidebar-calc-name">Percentage</span></a></li>
+              <li class="sidebar-calc-item"><a href="fitness-calculator.html"><span class="sidebar-calc-icon">🥗</span><span class="sidebar-calc-name">BMI & Calorie</span></a></li>
+              <li class="sidebar-calc-item"><a href="gpa-calculator.html"><span class="sidebar-calc-icon">🎓</span><span class="sidebar-calc-name">GPA Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="conversion-calculator.html"><span class="sidebar-calc-icon">🔄</span><span class="sidebar-calc-name">Unit Converter</span></a></li>
+              <li class="sidebar-calc-item"><a href="password-generator.html"><span class="sidebar-calc-icon">🔐</span><span class="sidebar-calc-name">Password Generator</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Billboard Banner -->
+        <div class="ad-slot-frame ad-slot-bottom ad-desktop-only" style="margin-top: 2rem;">
+          <span class="ad-label">Advertisement • Pre-Footer Billboard</span>
+          <span>Google AdSense 970x250 / 728x90 Billboard</span>
+          <span class="ad-dims">High-Yield End of Calculation Placement</span>
+        </div>
+      </main>
+    </div>
+
+    <!-- 3. RIGHT SKYSCRAPER BANNER (160x600) -->
+    <aside class="ad-gutter ad-gutter-right">
+      <div class="ad-slot-skyscraper">
+        <span class="ad-label">Advertisement</span>
+        <span>Google AdSense</span>
+        <span class="ad-dims">160x600 Skyscraper</span>
+        <p style="font-size:0.7rem; color:#94a3b8; margin-top:0.5rem;">Right Side Space</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Standard Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=3.1" alt="SmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+          <span class="logo-text">Smart<span class="highlight">Calculator</span></span>
+        </div>
+        <p>The world's fastest, zero-latency static calculator platform. 100% private, free, and secure.</p>
+      </div>
+      <div class="footer-links">
+        <div class="col">
+          <h4>Flagship Tools</h4>
+          <a href="date-calculator.html">Date Calculator</a>
+          <a href="age-calculator.html">Age Calculator</a>
+          <a href="time-calculator.html">Time Calculator</a>
+          <a href="hours-calculator.html">Hours Calculator</a>
+        </div>
+        <div class="col">
+          <h4>Academic & Utility</h4>
+          <a href="gpa-calculator.html">GPA Calculator</a>
+          <a href="password-generator.html">Password Generator</a>
+          <a href="conversion-calculator.html">Unit Converter</a>
+        </div>
+        <div class="col">
+          <h4>Financial & Health</h4>
+          <a href="financial-calculator.html">Loan & EMI Calculator</a>
+          <a href="fitness-calculator.html">BMI & Health Calculator</a>
+          <a href="percentage-calculator.html">Percentage Calculator</a>
+        </div>
+        <div class="col">
+          <h4>LEGAL & TRUST</h4>
+          <a href="about.html">About Us</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Disclaimer</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-disclaimer-box container" style="padding-top:1.25rem;">
+      <div class="footer-copyright-row" style="border-top:none; padding-top:0;">
+        <p>© 2026 SmartCalculator. All rights reserved. Website UI, Layout & Algorithms Protected by Copyright.</p>
+        <p class="footer-badges">Instant Speed • 100% Private & Secure</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Anchor -->
+  <div class="mobile-sticky-anchor" id="mobile-bottom-anchor">
+    <div class="mobile-sticky-inner">
+      <button class="mobile-sticky-close" onclick="document.getElementById('mobile-bottom-anchor').style.display='none'">×</button>
+      <span style="font-size:0.65rem; text-transform:uppercase; color:#94a3b8; font-weight:700;">Google AdSense Sticky Anchor</span>
+      <span style="font-weight:700; color:var(--primary); font-size:0.75rem;">320x50 Mobile Anchor Banner</span>
+    </div>
+  </div>
+
+  <script src="assets/js/calculators-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const sInput = document.getElementById("shift-start");
+    const eInput = document.getElementById("shift-end");
+    const bInput = document.getElementById("shift-break");
+    const rInput = document.getElementById("shift-rate");
+
+    function stepVal(id, delta, min, max) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      let val = (parseFloat(el.value) || 0) + delta;
+      if (min !== undefined && val < min) val = min;
+      if (max !== undefined && val > max) val = max;
+      el.value = val;
+      calculateShift();
+    }
+
+    function setVal(id, val) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.value = val;
+      calculateShift();
+    }
+
+    function setShift(start, end, breakMins) {
+      sInput.value = start;
+      eInput.value = end;
+      bInput.value = breakMins;
+      calculateShift();
+    }
+
+    function resetShift() {
+      sInput.value = "09:00";
+      eInput.value = "17:30";
+      bInput.value = "30";
+      rInput.value = "25.00";
+      calculateShift();
+    }
+
+    function calculateShift() {
+      const sVal = sInput.value;
+      const eVal = eInput.value;
+      const breakMins = parseFloat(bInput.value) || 0;
+      const hourlyRate = parseFloat(rInput.value) || 0;
+
+      if (!sVal || !eVal) return;
+
+      const [sH, sM] = sVal.split(":").map(Number);
+      const [eH, eM] = eVal.split(":").map(Number);
+
+      let startMin = sH * 60 + sM;
+      let endMin = eH * 60 + eM;
+
+      if (endMin < startMin) {
+        endMin += 24 * 60; // Overnight shift handled cleanly
+      }
+
+      const grossMinutes = endMin - startMin;
+      let netMinutes = grossMinutes - breakMins;
+      if (netMinutes < 0) netMinutes = 0;
+
+      const hrs = Math.floor(netMinutes / 60);
+      const mins = netMinutes % 60;
+      const decimalHours = netMinutes / 60;
+
+      // Overtime calculation (Standard 8hr threshold, 1.5x multiplier)
+      const regularHours = Math.min(8, decimalHours);
+      const overtimeHours = Math.max(0, decimalHours - 8);
+      const regularPay = regularHours * hourlyRate;
+      const overtimePay = overtimeHours * (hourlyRate * 1.5);
+      const totalGrossPay = regularPay + overtimePay;
+
+      const grossH = Math.floor(grossMinutes / 60);
+      const grossM = grossMinutes % 60;
+
+      document.getElementById("res-hours-summary").textContent = `${hrs} Hours ${mins} Minutes`;
+      document.getElementById("res-hours-sub").textContent = `${breakMins}-minute unpaid break deducted`;
+      document.getElementById("res-decimal-hours").textContent = decimalHours.toFixed(2);
+      document.getElementById("res-gross-pay").textContent = '$' + totalGrossPay.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("res-total-mins").textContent = netMinutes;
+      document.getElementById("res-break-deducted").textContent = `${breakMins} min`;
+
+      document.getElementById("res-gross-span").textContent = `${grossH} Hours ${grossM} Minutes`;
+      document.getElementById("res-regular-hrs").textContent = `${regularHours.toFixed(2)} hrs ($${regularPay.toFixed(2)})`;
+      document.getElementById("res-overtime-hrs").textContent = `${overtimeHours.toFixed(2)} hrs ($${overtimePay.toFixed(2)} @ 1.5x)`;
+      
+      const weeklyHours = decimalHours * 5;
+      const weeklyPay = totalGrossPay * 5;
+      document.getElementById("res-weekly-pay").textContent = `$${weeklyPay.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})} (${weeklyHours.toFixed(2)} hrs)`;
+    }
+
+    sInput.addEventListener("input", calculateShift);
+    eInput.addEventListener("input", calculateShift);
+    bInput.addEventListener("input", calculateShift);
+    rInput.addEventListener("input", calculateShift);
+    document.getElementById("calc-hours-btn").addEventListener("click", calculateShift);
+
+    calculateShift();
+  </script>
+</body>
+</html>
