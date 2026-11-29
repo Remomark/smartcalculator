@@ -109,7 +109,6 @@
 
   <!-- BALANCED 3-COLUMN AD & CONTENT ARCHITECTURE -->
   <div class="site-wrapper-with-gutters" style="margin-top: 1.5rem;">
-    <!-- LEFT SKYSCRAPER BANNER (COMMENTED)
     <!-- 1. LEFT SKYSCRAPER BANNER (160x600) -->
     <aside class="ad-gutter ad-gutter-left">
       <div class="ad-slot-skyscraper">
@@ -119,7 +118,6 @@
         <p style="font-size:0.7rem; color:#94a3b8; margin-top:0.5rem;">Left Side Space</p>
       </div>
     </aside>
-    -->
 
     <!-- 2. CENTER STAGE: TRIPLE PANEL (Inputs | Results | Other Calculators) -->
     <div class="site-main-column">
@@ -140,9 +138,43 @@
               <div class="calc-date-table">
                 <!-- Row 1: Date of Birth -->
                 <div class="calc-date-row">
-                  <label for="birth-date" class="calc-date-label">Date of Birth</label>
+                  <label for="birth-month" class="calc-date-label">Date of Birth</label>
                   <div class="calc-date-control-col">
-                    <input type="date" id="birth-date" class="form-control" value="2000-01-01">
+                    <div class="sdp-container">
+                      <select id="birth-month" class="sdp-select sdp-month" aria-label="Birth Month">
+                        <option value="01">Jan</option>
+                        <option value="02">Feb</option>
+                        <option value="03">Mar</option>
+                        <option value="04">Apr</option>
+                        <option value="05">May</option>
+                        <option value="06">Jun</option>
+                        <option value="07">Jul</option>
+                        <option value="08">Aug</option>
+                        <option value="09">Sep</option>
+                        <option value="10">Oct</option>
+                        <option value="11" selected>Nov</option>
+                        <option value="12">Dec</option>
+                      </select>
+                      <select id="birth-day" class="sdp-select sdp-day" aria-label="Birth Day"></select>
+                      <input type="number" id="birth-year" class="sdp-input sdp-year" value="2000" min="1900" max="2150" aria-label="Birth Year">
+                      <div class="sdp-cal-wrapper">
+                        <button type="button" class="sdp-cal-btn" title="Open Calendar Picker" aria-label="Open Calendar">
+                          <svg class="sdp-cal-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
+                            <rect x="2.5" y="4" width="19" height="17" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+                            <rect x="2.5" y="4" width="19" height="5" rx="1" fill="#2563eb"/>
+                            <line x1="7" y1="2" x2="7" y2="5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="17" y1="2" x2="17" y2="5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                            <rect x="5.5" y="11" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="10.5" y="11" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="15.5" y="11" width="3" height="2.5" fill="#ef4444" stroke="#dc2626" stroke-width="0.5"/>
+                            <rect x="5.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="10.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="15.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                          </svg>
+                        </button>
+                        <input type="date" id="birth-date" class="sdp-hidden-native-input" value="2000-11-28">
+                      </div>
+                    </div>
                     <div class="quick-preset-chips" style="margin-top: 0.35rem;">
                       <button type="button" class="chip-btn" onclick="setBirthYear(18)">18 Yrs Ago</button>
                       <button type="button" class="chip-btn" onclick="setBirthYear(21)">21 Yrs Ago</button>
@@ -154,9 +186,43 @@
 
                 <!-- Row 2: Age at the Date of -->
                 <div class="calc-date-row">
-                  <label for="target-date" class="calc-date-label">Age at the Date of</label>
+                  <label for="target-month" class="calc-date-label">Age at the Date of</label>
                   <div class="calc-date-control-col">
-                    <input type="date" id="target-date" class="form-control">
+                    <div class="sdp-container">
+                      <select id="target-month" class="sdp-select sdp-month" aria-label="Target Month">
+                        <option value="01">Jan</option>
+                        <option value="02">Feb</option>
+                        <option value="03">Mar</option>
+                        <option value="04">Apr</option>
+                        <option value="05">May</option>
+                        <option value="06">Jun</option>
+                        <option value="07">Jul</option>
+                        <option value="08">Aug</option>
+                        <option value="09">Sep</option>
+                        <option value="10">Oct</option>
+                        <option value="11" selected>Nov</option>
+                        <option value="12">Dec</option>
+                      </select>
+                      <select id="target-day" class="sdp-select sdp-day" aria-label="Target Day"></select>
+                      <input type="number" id="target-year" class="sdp-input sdp-year" value="2026" min="1900" max="2150" aria-label="Target Year">
+                      <div class="sdp-cal-wrapper">
+                        <button type="button" class="sdp-cal-btn" title="Open Calendar Picker" aria-label="Open Calendar">
+                          <svg class="sdp-cal-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
+                            <rect x="2.5" y="4" width="19" height="17" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+                            <rect x="2.5" y="4" width="19" height="5" rx="1" fill="#2563eb"/>
+                            <line x1="7" y1="2" x2="7" y2="5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="17" y1="2" x2="17" y2="5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                            <rect x="5.5" y="11" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="10.5" y="11" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="15.5" y="11" width="3" height="2.5" fill="#ef4444" stroke="#dc2626" stroke-width="0.5"/>
+                            <rect x="5.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="10.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="15.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                          </svg>
+                        </button>
+                        <input type="date" id="target-date" class="sdp-hidden-native-input" value="2026-11-28">
+                      </div>
+                    </div>
                     <div class="quick-preset-chips" style="margin-top: 0.35rem;">
                       <button type="button" class="chip-btn" onclick="setTargetToday()">Today</button>
                       <button type="button" class="chip-btn" onclick="setTargetYearEnd()">End of This Year</button>
@@ -241,18 +307,15 @@
         </div>
 
         <!-- Bottom Billboard Banner -->
-        <!-- PRE-FOOTER ADSENSE BANNER (COMMENTED)
         <div class="ad-slot-frame ad-slot-bottom ad-desktop-only" style="margin-top: 2rem;">
           <span class="ad-label">Advertisement • Pre-Footer Billboard</span>
           <span>Google AdSense 970x250 / 728x90 Billboard</span>
           <span class="ad-dims">High-Yield End of Calculation Placement</span>
         </div>
-      
-        --></main>
+      </main>
     </div>
 
-    <!-- RIGHT SKYSCRAPER BANNER (COMMENTED)
-    <! - - 3. RIGHT SKYSCRAPER BANNER (160x600) - - >
+    <!-- 3. RIGHT SKYSCRAPER BANNER (160x600) -->
     <aside class="ad-gutter ad-gutter-right">
       <div class="ad-slot-skyscraper">
         <span class="ad-label">Advertisement</span>
@@ -261,7 +324,6 @@
         <p style="font-size:0.7rem; color:#94a3b8; margin-top:0.5rem;">Right Side Space</p>
       </div>
     </aside>
-    -->
   </div>
 
   <!-- Standard Global Footer -->
@@ -319,7 +381,6 @@
   </footer>
 
   <!-- Mobile Sticky Bottom Anchor -->
-  <!-- MOBILE STICKY BOTTOM ANCHOR AD (COMMENTED)
   <div class="mobile-sticky-anchor" id="mobile-bottom-anchor">
     <div class="mobile-sticky-inner">
       <button class="mobile-sticky-close" onclick="document.getElementById('mobile-bottom-anchor').style.display='none'">×</button>
@@ -327,16 +388,94 @@
       <span style="font-weight:700; color:var(--primary); font-size:0.75rem;">320x50 Mobile Anchor Banner</span>
     </div>
   </div>
-  -->
 
   <script src="assets/js/date-engine.js"></script>
   <script src="assets/js/calculators-data.js"></script>
   <script src="assets/js/app.js"></script>
   <script>
+    const bMonth = document.getElementById("birth-month");
+    const bDay = document.getElementById("birth-day");
+    const bYear = document.getElementById("birth-year");
     const bDateInput = document.getElementById("birth-date");
+
+    const tMonth = document.getElementById("target-month");
+    const tDay = document.getElementById("target-day");
+    const tYear = document.getElementById("target-year");
     const tDateInput = document.getElementById("target-date");
+
     const calcBtn = document.getElementById("calc-age-btn");
     const todayBtn = document.getElementById("today-btn");
+
+    function populateDays(dayEl, selectedDay, year, month) {
+      const maxDays = new Date(year, parseInt(month, 10), 0).getDate() || 31;
+      const currentSelected = parseInt(selectedDay, 10) || 1;
+      dayEl.innerHTML = "";
+      for (let d = 1; d <= maxDays; d++) {
+        const opt = document.createElement("option");
+        opt.value = String(d).padStart(2, "0");
+        opt.textContent = d;
+        if (d === currentSelected || (currentSelected > maxDays && d === maxDays)) {
+          opt.selected = true;
+        }
+        dayEl.appendChild(opt);
+      }
+    }
+
+    function syncBirthFromDate(val) {
+      if (!val || !val.includes("-")) return;
+      const [y, m, d] = val.split("-");
+      bYear.value = parseInt(y, 10);
+      bMonth.value = String(m).padStart(2, "0");
+      populateDays(bDay, d, parseInt(y, 10), m);
+      bDay.value = String(parseInt(d, 10)).padStart(2, "0");
+      bDateInput.value = val;
+    }
+
+    function syncBirthToDate() {
+      const y = parseInt(bYear.value, 10) || 2000;
+      const m = bMonth.value || "01";
+      populateDays(bDay, bDay.value, y, m);
+      const d = bDay.value || "01";
+      bDateInput.value = `${y}-${m}-${d}`;
+      calculateAge();
+    }
+
+    function syncTargetFromDate(val) {
+      if (!val || !val.includes("-")) return;
+      const [y, m, d] = val.split("-");
+      tYear.value = parseInt(y, 10);
+      tMonth.value = String(m).padStart(2, "0");
+      populateDays(tDay, d, parseInt(y, 10), m);
+      tDay.value = String(parseInt(d, 10)).padStart(2, "0");
+      tDateInput.value = val;
+    }
+
+    function syncTargetToDate() {
+      const y = parseInt(tYear.value, 10) || new Date().getFullYear();
+      const m = tMonth.value || "01";
+      populateDays(tDay, tDay.value, y, m);
+      const d = tDay.value || "01";
+      tDateInput.value = `${y}-${m}-${d}`;
+      calculateAge();
+    }
+
+    bMonth.addEventListener("change", syncBirthToDate);
+    bDay.addEventListener("change", syncBirthToDate);
+    bYear.addEventListener("input", syncBirthToDate);
+    bYear.addEventListener("change", syncBirthToDate);
+    bDateInput.addEventListener("change", () => {
+      syncBirthFromDate(bDateInput.value);
+      calculateAge();
+    });
+
+    tMonth.addEventListener("change", syncTargetToDate);
+    tDay.addEventListener("change", syncTargetToDate);
+    tYear.addEventListener("input", syncTargetToDate);
+    tYear.addEventListener("change", syncTargetToDate);
+    tDateInput.addEventListener("change", () => {
+      syncTargetFromDate(tDateInput.value);
+      calculateAge();
+    });
 
     function getZodiac(month, day) {
       const dates = [20, 19, 21, 20, 21, 22, 23, 23, 23, 24, 22, 22];
@@ -349,30 +488,23 @@
       return animals[(year - 4) % 12];
     }
 
-    const today = new Date();
-    tDateInput.value = today.toISOString().split("T")[0];
-
-    // Initialize Friendly Smart Date Pickers (Calculator.net style)
-    if (typeof SmartDatePicker !== 'undefined') {
-      SmartDatePicker.attach(bDateInput);
-      SmartDatePicker.attach(tDateInput);
-    }
-
     function setBirthYear(yearsAgo) {
       const d = new Date();
       d.setFullYear(d.getFullYear() - yearsAgo);
-      bDateInput.value = d.toISOString().split("T")[0];
+      const str = d.toISOString().split("T")[0];
+      syncBirthFromDate(str);
       calculateAge();
     }
 
     function setTargetToday() {
-      tDateInput.value = new Date().toISOString().split("T")[0];
+      const str = new Date().toISOString().split("T")[0];
+      syncTargetFromDate(str);
       calculateAge();
     }
 
     function setTargetYearEnd() {
       const y = new Date().getFullYear();
-      tDateInput.value = `${y}-12-31`;
+      syncTargetFromDate(`${y}-12-31`);
       calculateAge();
     }
 
@@ -418,15 +550,16 @@
       document.getElementById("res-age-next-bday").textContent = bdayDiffDays === 0 ? "🎉 Today!" : `${bdayDiffDays} days`;
     }
 
-    bDateInput.addEventListener("input", calculateAge);
-    tDateInput.addEventListener("input", calculateAge);
     calcBtn.addEventListener("click", calculateAge);
     todayBtn.addEventListener("click", () => {
-      bDateInput.value = "2000-01-01";
-      tDateInput.value = new Date().toISOString().split("T")[0];
-      calculateAge();
+      syncBirthFromDate("2000-01-01");
+      setTargetToday();
     });
 
+    // Initialize on load
+    const today = new Date();
+    syncBirthFromDate("2000-01-01");
+    syncTargetFromDate(today.toISOString().split("T")[0]);
     calculateAge();
   </script>
 </body>
