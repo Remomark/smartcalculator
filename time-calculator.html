@@ -37,43 +37,54 @@
     }
     .time-stepper-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.35rem;
+      width: 100%;
+      box-sizing: border-box;
     }
     .time-unit-box {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 0.5rem 0.4rem;
+      padding: 0.45rem 0.25rem;
       text-align: center;
+      min-width: 0;
+      box-sizing: border-box;
     }
     .time-unit-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
       display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .time-unit-stepper {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.25rem;
+      gap: 0.2rem;
+      width: 100%;
     }
     .time-unit-btn {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
       border: 1px solid var(--border);
       background: #f8fafc;
       border-radius: 4px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: all 0.15s ease;
+      flex-shrink: 0;
+      padding: 0;
     }
     .time-unit-btn:hover {
       background: var(--primary-light);
@@ -81,14 +92,24 @@
       border-color: var(--primary);
     }
     .time-unit-input {
-      width: 44px;
-      height: 28px;
+      width: 100%;
+      max-width: 40px;
+      min-width: 0;
+      height: 26px;
       text-align: center;
       font-family: var(--font-mono);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
       border: 1px solid var(--border);
       border-radius: 4px;
+      padding: 0 2px;
+      box-sizing: border-box;
+      -moz-appearance: textfield;
+    }
+    .time-unit-input::-webkit-outer-spin-button,
+    .time-unit-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
     .quick-preset-chips {
       display: flex;
@@ -99,9 +120,9 @@
     .chip-btn {
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
-      padding: 0.25rem 0.6rem;
+      padding: 0.25rem 0.55rem;
       border-radius: 9999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: #475569;
       cursor: pointer;
@@ -111,6 +132,39 @@
       background: var(--primary-light);
       color: var(--primary);
       border-color: var(--primary);
+    }
+
+    /* Mobile View Specific Protections: Perfectly fits into screen without any horizontal scroll */
+    @media (max-width: 768px) {
+      .live-controls, .live-results {
+        padding: 0.85rem !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        min-width: 0 !important;
+      }
+      .time-stepper-grid {
+        gap: 0.25rem;
+      }
+      .time-unit-box {
+        padding: 0.35rem 0.15rem;
+      }
+      .time-unit-btn {
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+        font-size: 0.85rem;
+      }
+      .time-unit-input {
+        max-width: 34px;
+        font-size: 0.85rem;
+        height: 24px;
+      }
+      .time-unit-label {
+        font-size: 0.65rem;
+      }
+      .site-wrapper-with-gutters {
+        padding: 0 0.5rem !important;
+      }
     }
   </style>
 </head>
