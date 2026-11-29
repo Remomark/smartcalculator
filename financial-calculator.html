@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google Tag Manager / Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M3HSTGPB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BED2PB91CY');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Loan & Mortgage EMI Calculator — Amortization Schedule | GetSmartCalculator</title>
@@ -41,20 +49,6 @@
 <!-- Replace 'YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_TOKEN' with your token    -->
 <!-- ========================================================================= -->
 <!-- <meta name=google-site-verification content=YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_TOKEN /> -->
-
-<!-- ========================================================================= -->
-<!-- GOOGLE ANALYTICS 4 (GA4) - TAG MANAGER                                    -->
-<!-- Replace 'G-XXXXXXXXXX' with your unique GA4 Measurement ID when available -->
-<!-- ========================================================================= -->
-<!--
-<script async src=https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XXXXXXXXXX');
-</script>
--->
 
 <!-- ========================================================================= -->
 <!-- GOOGLE ADSENSE SCRIPT (HEADER)                                            -->
@@ -131,8 +125,26 @@
             </div>
 
             <div class="form-group">
-              <label for="loan-term">Loan Term (Years)</label>
-              <input type="number" id="loan-term" class="form-control" value="15" step="1">
+              <label>Loan Term (Years & Months)</label>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                <div>
+                  <label for="loan-term" style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; display: block;">Years</label>
+                  <input type="number" id="loan-term" class="form-control" value="15" min="0" max="50" step="1" placeholder="Years">
+                </div>
+                <div>
+                  <label for="loan-term-months" style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; display: block;">Months</label>
+                  <input type="number" id="loan-term-months" class="form-control" value="0" min="0" max="600" step="1" placeholder="Months">
+                </div>
+              </div>
+              <div class="quick-preset-chips" style="margin-top: 0.5rem; display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                <button type="button" class="chip-btn" onclick="setLoanTerm(1, 0)">1 Yr</button>
+                <button type="button" class="chip-btn" onclick="setLoanTerm(3, 0)">3 Yrs (36 Mo)</button>
+                <button type="button" class="chip-btn" onclick="setLoanTerm(5, 0)">5 Yrs (60 Mo)</button>
+                <button type="button" class="chip-btn" onclick="setLoanTerm(10, 0)">10 Yrs</button>
+                <button type="button" class="chip-btn" onclick="setLoanTerm(15, 0)">15 Yrs</button>
+                <button type="button" class="chip-btn" onclick="setLoanTerm(20, 0)">20 Yrs</button>
+                <button type="button" class="chip-btn" onclick="setLoanTerm(30, 0)">30 Yrs</button>
+              </div>
             </div>
 
             <div class="button-row">
@@ -336,17 +348,26 @@
   <script>
     const pInput = document.getElementById("loan-amount");
     const rInput = document.getElementById("interest-rate");
-    const tInput = document.getElementById("loan-term");
+    const tYearsInput = document.getElementById("loan-term");
+    const tMonthsInput = document.getElementById("loan-term-months");
+
+    function setLoanTerm(years, months) {
+      if (tYearsInput) tYearsInput.value = years;
+      if (tMonthsInput) tMonthsInput.value = months;
+      calculateLoan();
+    }
 
     function calculateLoan() {
       const P = parseFloat(pInput.value) || 0;
       const annualRate = parseFloat(rInput.value) || 0;
-      const years = parseFloat(tInput.value) || 0;
+      const years = parseFloat(tYearsInput.value) || 0;
+      const extraMonths = parseFloat(tMonthsInput.value) || 0;
+      const totalMonths = Math.round((years * 12) + extraMonths);
 
-      if (P <= 0 || annualRate <= 0 || years <= 0) return;
+      if (P <= 0 || annualRate <= 0 || totalMonths <= 0) return;
 
       const monthlyRate = (annualRate / 100) / 12;
-      const n = years * 12;
+      const n = totalMonths;
 
       // Standard EMI Formula
       const emi = (P * monthlyRate * Math.pow(1 + monthlyRate, n)) / (Math.pow(1 + monthlyRate, n) - 1);
@@ -360,12 +381,21 @@
       document.getElementById("res-total-interest").textContent = fmt(totalInterest);
       document.getElementById("res-total-cost").textContent = fmt(totalCost);
       document.getElementById("res-interest-ratio").textContent = interestRatio.toFixed(1) + '%';
-      document.getElementById("res-total-months").textContent = n.toLocaleString();
+      
+      // Detailed breakdown of months and years
+      let durationLabel = n.toLocaleString() + ' months';
+      if (n >= 12) {
+        const y = Math.floor(n / 12);
+        const m = n % 12;
+        durationLabel += m > 0 ? ` (${y}y ${m}m)` : ` (${y} yrs)`;
+      }
+      document.getElementById("res-total-months").textContent = durationLabel;
     }
 
     pInput.addEventListener("input", calculateLoan);
     rInput.addEventListener("input", calculateLoan);
-    tInput.addEventListener("input", calculateLoan);
+    tYearsInput.addEventListener("input", calculateLoan);
+    tMonthsInput.addEventListener("input", calculateLoan);
     document.getElementById("calc-loan-btn").addEventListener("click", calculateLoan);
 
     calculateLoan();
