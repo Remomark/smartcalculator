@@ -1156,8 +1156,12 @@ select.form-control {
 
 @media (max-width: 768px) {
   .stage-triple-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .stage-triple-grid .inline-other-calcs {
+    order: -1;
   }
 }
 
