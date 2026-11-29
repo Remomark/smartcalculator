@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IP Subnet Calculator — IPv4 CIDR & Usable Host Range | GetSmartCalculator</title>
+  <meta name="description" content="Instant IPv4 CIDR subnet calculator. Compute network address, broadcast IP, usable hosts, and wildcard mask with 0ms latency in-browser.">
+  <link rel="canonical" href="https://getsmartcalculator.com/ip-subnet-calculator.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/smartcalc-logo.svg?v=4.0">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png?v=4.0">
+  <link rel="shortcut icon" href="favicon.ico?v=4.0">
+  <link rel="manifest" href="site.webmanifest">
+  <style>
+    .page-hero { background: #f8fafc; padding: 1.25rem 0 1rem; border-bottom: none; }
+    .page-title { font-size: clamp(1.4rem, 2.8vw, 2.2rem); font-weight: 800; color: var(--dark); margin-bottom: 0.25rem; }
+    .page-desc { color: var(--text-muted); max-width: 700px; font-size: 0.95rem; }
+  </style>
+
+<!-- ========================================================================= -->
+<!-- GOOGLE SEARCH CONSOLE & SITE VERIFICATION                                 -->
+<!-- ========================================================================= -->
+<!-- <meta name="google-site-verification" content="YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_TOKEN" /> -->
+
+<!-- ========================================================================= -->
+<!-- GOOGLE ANALYTICS 4 (GA4)                                                  -->
+<!-- ========================================================================= -->
+<!--
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+-->
+
+<!-- ========================================================================= -->
+<!-- GOOGLE ADSENSE SCRIPT (HEADER)                                            -->
+<!-- ========================================================================= -->
+<!--
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+     crossorigin="anonymous"></script>
+-->
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=4.0" alt="GetSmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+        <span class="logo-text">GetSmart<span class="highlight">Calculator</span></span>
+      </a>
+      <div class="header-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="global-search" placeholder="Search 50+ instant calculators..." autocomplete="off">
+        <div id="search-dropdown" class="search-dropdown hidden"></div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">All Calculators</a>
+        <a href="date-calculator.html" class="nav-link">Date</a>
+        <a href="financial-calculator.html" class="nav-link">Financial</a>
+        <a href="fitness-calculator.html" class="nav-link">Health</a>
+        <a href="conversion-calculator.html" class="nav-link">Converter</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-title">IP Subnet Calculator</h1>
+      <p class="page-desc">Instant IPv4 subnet calculations, usable IP address ranges, broadcast addresses, and CIDR masks.</p>
+    </div>
+  </section>
+
+  <div class="site-wrapper-with-gutters">
+    <div class="site-main-column">
+      <main class="container main-content" style="padding-top: 0.5rem;">
+        <div class="live-grid" style="grid-template-columns: minmax(320px, 1.1fr) minmax(280px, 0.9fr) 280px; gap: 1.5rem; align-items: start;">
+          
+          <!-- Col 1: Calculator Controls -->
+          <div class="live-controls calc-card-segmented" style="padding: 0;">
+            <div class="calc-instruction-banner">
+              <span class="calc-instruction-icon">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 16l-6-6h12l-6 6z"/></svg>
+              </span>
+              <span class="calc-instruction-text">Enter IPv4 address and select subnet mask</span>
+            </div>
+
+            <div class="calc-segmented-body">
+              <div class="form-group">
+                <label for="ip-address" style="font-weight: 600; color: #334155;">IP Address</label>
+                <input type="text" id="ip-address" class="form-control" value="192.168.1.100" placeholder="e.g. 192.168.1.1">
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem;">
+                <label for="subnet-mask" style="font-weight: 600; color: #334155;">Subnet Mask / CIDR</label>
+                <select id="subnet-mask" class="form-control">
+                  <option value="24" selected>/24 - 255.255.255.0 (256 IPs)</option>
+                  <option value="25">/25 - 255.255.255.128 (128 IPs)</option>
+                  <option value="26">/26 - 255.255.255.192 (64 IPs)</option>
+                  <option value="27">/27 - 255.255.255.224 (32 IPs)</option>
+                  <option value="28">/28 - 255.255.255.240 (16 IPs)</option>
+                  <option value="29">/29 - 255.255.255.248 (8 IPs)</option>
+                  <option value="30">/30 - 255.255.255.252 (4 IPs)</option>
+                  <option value="16">/16 - 255.255.0.0 (65,536 IPs)</option>
+                  <option value="8">/8 - 255.0.0.0 (16,777,216 IPs)</option>
+                </select>
+              </div>
+
+              <div class="button-row" style="margin-top: 1.25rem;">
+                <button id="calc-ip-btn" type="button" class="btn-calculate" onclick="calculateSubnet()">
+                  <span>Calculate Subnet</span>
+                  <span class="btn-calc-arrow">
+                    <svg viewBox="0 0 20 20" width="12" height="12" fill="#ffffff"><path d="M6 4l10 6-10 6V4z"/></svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 2: Calculation Results -->
+          <div class="live-results">
+            <div class="primary-diff-banner">
+              <span class="diff-hero-label">Network Address:</span>
+              <span class="diff-hero-value" id="res-net-addr">192.168.1.0/24</span>
+              <span class="diff-hero-sub" id="res-usable-hosts">254 Usable Hosts</span>
+            </div>
+
+            <div class="stat-pills-grid" style="grid-template-columns: 1fr 1fr;">
+              <div class="stat-card" style="border-top: 3px solid #10b981;">
+                <span class="stat-num" id="res-first-host">192.168.1.1</span>
+                <span class="stat-title">First Usable IP</span>
+              </div>
+              <div class="stat-card" style="border-top: 3px solid #2563eb;">
+                <span class="stat-num" id="res-last-host">192.168.1.254</span>
+                <span class="stat-title">Last Usable IP</span>
+              </div>
+            </div>
+
+            <div class="breakdown-box" style="margin-top: 1.25rem;">
+              <h4>Detailed Network Parameters:</h4>
+              <ul class="breakdown-list">
+                <li>Broadcast Address: <strong id="res-broadcast">192.168.1.255</strong></li>
+                <li>Subnet Mask: <strong id="res-mask">255.255.255.0</strong></li>
+                <li>Wildcard Mask: <strong id="res-wildcard">0.0.0.255</strong></li>
+                <li>IP Class / Type: <strong id="res-ip-class">Class C (Private)</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Col 3: OTHER CALCULATORS -->
+          <div class="inline-other-calcs">
+            <div class="inline-other-calcs-title">
+              <span>Other Calculators</span>
+              <span class="sidebar-widget-badge">Quick Access</span>
+            </div>
+            <ul class="sidebar-calc-list">
+              <li class="sidebar-calc-item"><a href="date-calculator.html"><span class="sidebar-calc-icon">📅</span><span class="sidebar-calc-name">Date Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="age-calculator.html"><span class="sidebar-calc-icon">🎂</span><span class="sidebar-calc-name">Age Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="time-calculator.html"><span class="sidebar-calc-icon">⏱️</span><span class="sidebar-calc-name">Time Calculator</span></a></li>
+              <li class="sidebar-calc-item"><a href="hours-calculator.html"><span class="sidebar-calc-icon">⏰</span><span class="sidebar-calc-name">Hours & Timesheet</span></a></li>
+              <li class="sidebar-calc-item"><a href="financial-calculator.html"><span class="sidebar-calc-icon">💰</span><span class="sidebar-calc-name">Loan & EMI</span></a></li>
+              <li class="sidebar-calc-item"><a href="percentage-calculator.html"><span class="sidebar-calc-icon">📊</span><span class="sidebar-calc-name">Percentage</span></a></li>
+              <li class="sidebar-calc-item"><a href="fitness-calculator.html"><span class="sidebar-calc-icon">🥗</span><span class="sidebar-calc-name">BMI & Calorie</span></a></li>
+              <li class="sidebar-calc-item"><a href="gpa-calculator.html"><span class="sidebar-calc-icon">🎓</span><span class="sidebar-calc-name">GPA Calculator</span></a></li>
+              <li class="sidebar-calc-item active"><a href="ip-subnet-calculator.html"><span class="sidebar-calc-icon">🌐</span><span class="sidebar-calc-name">IP Subnet</span></a></li>
+              <li class="sidebar-calc-item"><a href="password-generator.html"><span class="sidebar-calc-icon">🔐</span><span class="sidebar-calc-name">Password Generator</span></a></li>
+            </ul>
+          </div>
+        </div>
+      
+        <!-- ========================================== -->
+        <!-- SEO RICH FAQS & ACCORDION SECTION          -->
+        <!-- ========================================== -->
+        <section class="calc-faq-section" style="margin-top: 3.5rem; border-top: 1px solid #e2e8f0; padding-top: 2.5rem;">
+          <div style="text-align: center; margin-bottom: 2rem;">
+            <h2 style="font-size: 1.85rem; font-weight: 800; color: #1e293b; margin-bottom: 0.5rem;">Frequently Asked Questions</h2>
+            <p style="color: #64748b; font-size: 0.95rem; max-width: 620px; margin: 0 auto;">Everything you need to know about precision calculations, accuracy, and client-side privacy.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 820px; margin: 0 auto;">
+            <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.15rem 1.35rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+              <summary style="font-weight: 700; color: #1e293b; cursor: pointer; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                <span>⚡ How does this calculator provide instant 0ms latency?</span>
+                <span style="color: #2563eb; font-size: 1.25rem;">+</span>
+              </summary>
+              <p style="color: #475569; margin-top: 0.85rem; font-size: 0.92rem; line-height: 1.6;">
+                Unlike legacy platforms that send numbers to an Apache or PHP backend server and reload the entire webpage, GetSmartCalculator executes 100% of its algorithms directly inside your browser engine using hardware-accelerated JavaScript.
+              </p>
+            </details>
+
+            <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.15rem 1.35rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+              <summary style="font-weight: 700; color: #1e293b; cursor: pointer; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                <span>🔒 Is my calculation data private and secure?</span>
+                <span style="color: #2563eb; font-size: 1.25rem;">+</span>
+              </summary>
+              <p style="color: #475569; margin-top: 0.85rem; font-size: 0.92rem; line-height: 1.6;">
+                Yes, completely private. No personal information, birth dates, salary figures, debt balances, or calculation parameters are ever transmitted to any database or external server. Everything stays on your local device.
+              </p>
+            </details>
+
+            <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.15rem 1.35rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+              <summary style="font-weight: 700; color: #1e293b; cursor: pointer; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                <span>📱 Is this tool optimized for mobile and touchscreen use?</span>
+                <span style="color: #2563eb; font-size: 1.25rem;">+</span>
+              </summary>
+              <p style="color: #475569; margin-top: 0.85rem; font-size: 0.92rem; line-height: 1.6;">
+                Absolutely. Every calculator interface is specifically engineered with responsive touch controls, synchronized pickers, and clean layout cards that adapt seamlessly across Android, iPhone, iPad, and desktop screens.
+              </p>
+            </details>
+
+            <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.15rem 1.35rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+              <summary style="font-weight: 700; color: #1e293b; cursor: pointer; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                <span>🆓 Is GetSmartCalculator 100% free to use?</span>
+                <span style="color: #2563eb; font-size: 1.25rem;">+</span>
+              </summary>
+              <p style="color: #475569; margin-top: 0.85rem; font-size: 0.92rem; line-height: 1.6;">
+                Yes. There are no subscriptions, paywalls, or limits on the number of daily calculations you can perform.
+              </p>
+            </details>
+          </div>
+        </section>
+
+</main>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon"><img src="assets/images/smartcalc-logo.svg?v=4.0" alt="GetSmartCalculator Logo" width="32" height="32" style="vertical-align: middle; display: inline-block;"></span>
+          <span class="logo-text">GetSmart<span class="highlight">Calculator</span></span>
+        </div>
+        <p>The world's fastest, zero-latency static calculator platform. 100% private, free, and secure.</p>
+      </div>
+      <div class="footer-links">
+        <div class="col">
+          <h4>Date & Time Tools</h4>
+          <a href="date-calculator.html">Date Calculator</a>
+          <a href="age-calculator.html">Age Calculator</a>
+          <a href="hours-calculator.html">Hours Calculator</a>
+          <a href="time-calculator.html">Time Calculator</a>
+        </div>
+        <div class="col">
+          <h4>Financial & Health</h4>
+          <a href="financial-calculator.html">Loan & EMI Calculator</a>
+          <a href="percentage-calculator.html">Percentage Calculator</a>
+          <a href="fitness-calculator.html">BMI & Health Calculator</a>
+        </div>
+        <div class="col">
+          <h4>Academic & Utility</h4>
+          <a href="gpa-calculator.html">GPA Calculator</a>
+          <a href="grade-calculator.html">Grade Calculator</a>
+          <a href="ip-subnet-calculator.html">IP Subnet Calculator</a>
+          <a href="password-generator.html">Password Generator</a>
+        </div>
+        <div class="col">
+          <h4>Calculation Guides</h4>
+          <a href="date-calculator.html#guide">Days Between Dates Guide</a>
+          <a href="financial-calculator.html#guide">Loan EMI Formula</a>
+          <a href="percentage-calculator.html#guide">Percentage Increase Rules</a>
+          <a href="hours-calculator.html#guide">Timesheet & Pay Rules</a>
+        </div>
+        <div class="col">
+          <h4>LEGAL & TRUST</h4>
+          <a href="about.html">About Us</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Disclaimer</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-disclaimer-box container" style="padding-top:1.25rem;">
+      <div class="footer-copyright-row" style="border-top:none; padding-top:0;">
+        <p>© 2026 GetSmartCalculator. All rights reserved. Website UI, Layout & Algorithms Protected by Copyright.</p>
+        <p class="footer-badges">Instant Speed • 100% Private & Secure</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/calculators-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    function ipToInt(ip) {
+      return ip.split('.').reduce((acc, oct) => (acc << 8) + parseInt(oct, 10), 0) >>> 0;
+    }
+    function intToIp(int) {
+      return [(int >>> 24) & 255, (int >>> 16) & 255, (int >>> 8) & 255, int & 255].join('.');
+    }
+
+    function calculateSubnet() {
+      const ipStr = document.getElementById("ip-address").value.trim();
+      const cidr = parseInt(document.getElementById("subnet-mask").value, 10);
+      const parts = ipStr.split('.');
+
+      if (parts.length !== 4 || parts.some(p => isNaN(p) || p < 0 || p > 255 || p === '')) {
+        document.getElementById("res-net-addr").textContent = "Invalid IP Address";
+        return;
+      }
+
+      const ipInt = ipToInt(ipStr);
+      const maskInt = (0xFFFFFFFF << (32 - cidr)) >>> 0;
+      const netInt = (ipInt & maskInt) >>> 0;
+      const bcastInt = (netInt | (~maskInt >>> 0)) >>> 0;
+
+      const totalHosts = Math.pow(2, 32 - cidr);
+      const usableHosts = cidr >= 31 ? 0 : totalHosts - 2;
+
+      document.getElementById("res-net-addr").textContent = `${intToIp(netInt)} /${cidr}`;
+      document.getElementById("res-usable-hosts").textContent = `${usableHosts.toLocaleString()} Usable Hosts`;
+      document.getElementById("res-first-host").textContent = cidr >= 31 ? "N/A" : intToIp(netInt + 1);
+      document.getElementById("res-last-host").textContent = cidr >= 31 ? "N/A" : intToIp(bcastInt - 1);
+      document.getElementById("res-broadcast").textContent = intToIp(bcastInt);
+      document.getElementById("res-mask").textContent = intToIp(maskInt);
+      document.getElementById("res-wildcard").textContent = intToIp((~maskInt) >>> 0);
+
+      let ipClass = "Class A";
+      const firstOct = parseInt(parts[0], 10);
+      if (firstOct >= 128 && firstOct <= 191) ipClass = "Class B";
+      else if (firstOct >= 192 && firstOct <= 223) ipClass = "Class C";
+      else if (firstOct >= 224 && firstOct <= 239) ipClass = "Class D (Multicast)";
+      else if (firstOct >= 240) ipClass = "Class E";
+
+      const isPrivate = (firstOct === 10) || (firstOct === 172 && parseInt(parts[1], 10) >= 16 && parseInt(parts[1], 10) <= 31) || (firstOct === 192 && parseInt(parts[1], 10) === 168);
+      document.getElementById("res-ip-class").textContent = `${ipClass} (${isPrivate ? 'Private Range' : 'Public IP'})`;
+    }
+
+    document.getElementById("ip-address").addEventListener("input", calculateSubnet);
+    document.getElementById("subnet-mask").addEventListener("change", calculateSubnet);
+    calculateSubnet();
+  </script>
+</body>
+</html>
