@@ -145,6 +145,11 @@ function initFlagshipDemo() {
   startInput.value = today.toISOString().split("T")[0];
   endInput.value = future.toISOString().split("T")[0];
 
+  if (typeof SmartDatePicker !== 'undefined') {
+    SmartDatePicker.attach(startInput);
+    SmartDatePicker.attach(endInput);
+  }
+
   function runCalculation() {
     const sVal = startInput.value;
     const eVal = endInput.value;

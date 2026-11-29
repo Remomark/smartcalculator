@@ -103,14 +103,14 @@
   <section class="page-hero">
     <div class="container">
       <h1 class="page-title">Age Calculator</h1>
-      <p class="page-desc">Find your exact chronological age in years, months, weeks, days, and countdown to your next birthday with 0ms latency.</p>
+      <p class="page-desc">The Age Calculator can determine the age or interval between two dates. The calculated age will be displayed in years, months, weeks, days, hours, minutes, and seconds.</p>
     </div>
   </section>
 
   <!-- BALANCED 3-COLUMN AD & CONTENT ARCHITECTURE -->
   <div class="site-wrapper-with-gutters" style="margin-top: 1.5rem;">
     <!-- LEFT SKYSCRAPER BANNER (COMMENTED)
-    <! - - 1. LEFT SKYSCRAPER BANNER (160x600) - - >
+    <!-- 1. LEFT SKYSCRAPER BANNER (160x600) -->
     <aside class="ad-gutter ad-gutter-left">
       <div class="ad-slot-skyscraper">
         <span class="ad-label">Advertisement</span>
@@ -125,33 +125,58 @@
     <div class="site-main-column">
       <main class="container" style="padding-top: 0; padding-bottom: 3rem;">
         <div class="stage-triple-grid">
-          <!-- Col 1: Date Inputs -->
-          <div class="live-controls">
-            <h3 style="margin-bottom: 1rem; font-size: 1.15rem; color: var(--dark);">Date Information</h3>
-            
-            <div class="form-group">
-              <label for="birth-date">Date of Birth</label>
-              <input type="date" id="birth-date" class="form-control" value="2000-01-01">
-              <div class="quick-preset-chips">
-                <button type="button" class="chip-btn" onclick="setBirthYear(18)">18 Years Ago</button>
-                <button type="button" class="chip-btn" onclick="setBirthYear(21)">21 Years Ago</button>
-                <button type="button" class="chip-btn" onclick="setBirthYear(25)">25 Years Ago</button>
-                <button type="button" class="chip-btn" onclick="setBirthYear(30)">30 Years Ago</button>
-              </div>
+          <!-- Col 1: Friendly Calculator.net Date Inputs Card -->
+          <div class="live-controls calc-card-segmented" style="padding: 0;">
+            <div class="calc-instruction-banner">
+              <span class="calc-instruction-icon">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                  <path d="M12 16l-6-6h12l-6 6z"/>
+                </svg>
+              </span>
+              <span class="calc-instruction-text">Modify the values and click the Calculate button to use</span>
             </div>
 
-            <div class="form-group" style="margin-top: 1.25rem;">
-              <label for="target-date">Age at the Date of</label>
-              <input type="date" id="target-date" class="form-control">
-              <div class="quick-preset-chips">
-                <button type="button" class="chip-btn" onclick="setTargetToday()">Today</button>
-                <button type="button" class="chip-btn" onclick="setTargetYearEnd()">End of This Year</button>
-              </div>
-            </div>
+            <div class="calc-segmented-body">
+              <div class="calc-date-table">
+                <!-- Row 1: Date of Birth -->
+                <div class="calc-date-row">
+                  <label for="birth-date" class="calc-date-label">Date of Birth</label>
+                  <div class="calc-date-control-col">
+                    <input type="date" id="birth-date" class="form-control" value="2000-01-01">
+                    <div class="quick-preset-chips" style="margin-top: 0.35rem;">
+                      <button type="button" class="chip-btn" onclick="setBirthYear(18)">18 Yrs Ago</button>
+                      <button type="button" class="chip-btn" onclick="setBirthYear(21)">21 Yrs Ago</button>
+                      <button type="button" class="chip-btn" onclick="setBirthYear(25)">25 Yrs Ago</button>
+                      <button type="button" class="chip-btn" onclick="setBirthYear(30)">30 Yrs Ago</button>
+                    </div>
+                  </div>
+                </div>
 
-            <div class="button-row" style="margin-top: 1.5rem;">
-              <button id="calc-age-btn" class="btn btn-primary" style="flex:1;">⚡ Calculate Age</button>
-              <button id="today-btn" class="btn btn-secondary">Reset</button>
+                <!-- Row 2: Age at the Date of -->
+                <div class="calc-date-row">
+                  <label for="target-date" class="calc-date-label">Age at the Date of</label>
+                  <div class="calc-date-control-col">
+                    <input type="date" id="target-date" class="form-control">
+                    <div class="quick-preset-chips" style="margin-top: 0.35rem;">
+                      <button type="button" class="chip-btn" onclick="setTargetToday()">Today</button>
+                      <button type="button" class="chip-btn" onclick="setTargetYearEnd()">End of This Year</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Row: Prominent Calculate Button -->
+              <div class="calc-action-row-center">
+                <button id="calc-age-btn" type="button" class="btn-calculate">
+                  <span>Calculate</span>
+                  <span class="btn-calc-arrow">
+                    <svg viewBox="0 0 20 20" width="12" height="12" fill="#ffffff">
+                      <path d="M6 4l10 6-10 6V4z"/>
+                    </svg>
+                  </span>
+                </button>
+                <button id="today-btn" type="button" class="btn btn-secondary" style="padding: 0.55rem 1rem;">Reset</button>
+              </div>
             </div>
           </div>
 
@@ -326,6 +351,12 @@
 
     const today = new Date();
     tDateInput.value = today.toISOString().split("T")[0];
+
+    // Initialize Friendly Smart Date Pickers (Calculator.net style)
+    if (typeof SmartDatePicker !== 'undefined') {
+      SmartDatePicker.attach(bDateInput);
+      SmartDatePicker.attach(tDateInput);
+    }
 
     function setBirthYear(yearsAgo) {
       const d = new Date();

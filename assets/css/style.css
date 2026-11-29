@@ -1627,3 +1627,298 @@ select.form-control {
   border-color: rgba(79, 70, 229, 0.25);
   font-weight: 800;
 }
+
+/* ========================================================================= */
+/* SMART DATE PICKER & CALCULATOR.NET INSTRUCTION BANNER & CALC BUTTON       */
+/* ========================================================================= */
+
+.calc-instruction-banner {
+  background: linear-gradient(180deg, #2b5f8e 0%, #1d4b73 100%);
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 4px rgba(0, 0, 0, 0.08);
+  letter-spacing: 0.01em;
+  margin-bottom: 0;
+}
+
+.calc-instruction-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.calc-instruction-text {
+  font-size: 0.92rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.calc-card-segmented {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.calc-card-segmented .calc-instruction-banner {
+  border-radius: 0;
+}
+
+.calc-segmented-body {
+  padding: 1.5rem 1.25rem;
+  background: #fdfdfd;
+}
+
+/* Symmetrical Date Row Layout */
+.calc-date-table {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.calc-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.calc-date-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+  min-width: 140px;
+  text-align: right;
+  margin: 0;
+}
+
+.calc-date-control-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+/* Smart Date Picker Container */
+.sdp-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.sdp-select,
+.sdp-input {
+  height: 38px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  font-weight: 500;
+  color: #1e293b;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  line-height: normal;
+}
+
+.sdp-select:hover,
+.sdp-input:hover {
+  border-color: #94a3b8;
+}
+
+.sdp-select:focus,
+.sdp-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.sdp-month {
+  width: 78px;
+  min-width: 78px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.45rem center;
+  background-size: 11px;
+  padding-right: 1.5rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.sdp-day {
+  width: 62px;
+  min-width: 62px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.45rem center;
+  background-size: 11px;
+  padding-right: 1.4rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.sdp-year {
+  width: 76px;
+  min-width: 76px;
+  text-align: center;
+}
+
+/* Calendar Button & Wrapper */
+.sdp-cal-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.sdp-cal-btn {
+  height: 38px;
+  width: 38px;
+  min-width: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%);
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.sdp-cal-btn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.sdp-cal-icon {
+  display: block;
+  pointer-events: none;
+}
+
+.sdp-hidden-native-input {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0 !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  z-index: 2 !important;
+  pointer-events: auto !important;
+}
+
+/* Prominent Green Calculate Button Matching Screenshot */
+.btn-calculate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: linear-gradient(180deg, #53852b 0%, #436f20 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.55rem 1.6rem;
+  border: 1px solid #365b17;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: all 0.15s ease;
+}
+
+.btn-calculate:hover {
+  background: linear-gradient(180deg, #5b922f 0%, #4b7d24 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-calculate:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.btn-calc-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.btn-calc-arrow svg {
+  margin-left: 2px;
+}
+
+.calc-action-row-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #e2e8f0;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+  .calc-date-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .calc-date-label {
+    text-align: left;
+    min-width: auto;
+  }
+
+  .sdp-container {
+    width: 100%;
+  }
+
+  .sdp-month {
+    flex: 1.2;
+    min-width: 0;
+  }
+
+  .sdp-day {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sdp-year {
+    flex: 1.2;
+    min-width: 0;
+  }
+
+  .sdp-cal-btn {
+    flex-shrink: 0;
+  }
+}
+

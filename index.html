@@ -227,16 +227,24 @@
         <p>Notice how results change in real-time as you pick dates — with zero page refresh and complete holiday detection.</p>
       </div>
 
-      <div class="live-card">
-        <div class="live-grid">
+      <div class="live-card" style="padding: 0; overflow: hidden;">
+        <div class="calc-instruction-banner">
+          <span class="calc-instruction-icon">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+              <path d="M12 16l-6-6h12l-6 6z"/>
+            </svg>
+          </span>
+          <span class="calc-instruction-text">Modify the values and click the Calculate button to use</span>
+        </div>
+        <div class="live-grid" style="padding: 1.5rem;">
           <div class="live-controls">
             <div class="form-group">
-              <label for="demo-start-date">Start Date</label>
+              <label for="demo-start-date" style="font-weight: 600; color: #334155;">Start Date</label>
               <input type="date" id="demo-start-date" class="form-control">
             </div>
 
-            <div class="form-group">
-              <label for="demo-end-date">End Date</label>
+            <div class="form-group" style="margin-top: 1rem;">
+              <label for="demo-end-date" style="font-weight: 600; color: #334155;">End Date</label>
               <input type="date" id="demo-end-date" class="form-control">
             </div>
 
@@ -251,8 +259,15 @@
               </label>
             </div>
 
-            <div class="button-row">
-              <button id="demo-calculate-btn" class="btn btn-primary">⚡ Instant Calculate</button>
+            <div class="button-row" style="margin-top: 1.25rem;">
+              <button id="demo-calculate-btn" type="button" class="btn-calculate">
+                <span>Calculate</span>
+                <span class="btn-calc-arrow">
+                  <svg viewBox="0 0 20 20" width="12" height="12" fill="#ffffff">
+                    <path d="M6 4l10 6-10 6V4z"/>
+                  </svg>
+                </span>
+              </button>
               <button id="demo-preset-btn" class="btn btn-secondary">Set 3 Months Out</button>
             </div>
           </div>

@@ -167,33 +167,49 @@
         <!-- 3-COLUMNS: CONTROLS | RESULTS | OTHER CALCULATORS (SIDE-BY-SIDE) -->
         <div class="stage-triple-grid">
           <!-- Col 1: Choose Dates Form -->
-          <div class="live-controls">
-            <h3 style="margin-bottom: 0.75rem; font-size: 1.05rem; color: var(--dark);">Choose Dates</h3>
-            
-            <div class="form-group">
-              <label for="date-start">Start Date</label>
-              <input type="date" id="date-start" class="form-control">
+          <div class="live-controls calc-card-segmented" style="padding: 0;">
+            <div class="calc-instruction-banner">
+              <span class="calc-instruction-icon">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                  <path d="M12 16l-6-6h12l-6 6z"/>
+                </svg>
+              </span>
+              <span class="calc-instruction-text">Modify the values and click the Calculate button to use</span>
             </div>
 
-            <div class="form-group">
-              <label for="date-end">End Date</label>
-              <input type="date" id="date-end" class="form-control">
-            </div>
+            <div class="calc-segmented-body">
+              <div class="form-group">
+                <label for="date-start" style="font-weight: 600; color: #334155;">Start Date</label>
+                <input type="date" id="date-start" class="form-control">
+              </div>
 
-            <div class="form-options">
-              <label class="checkbox-label">
-                <input type="checkbox" id="date-include-end">
-                <span>Include end day in calculation (+1 day)</span>
-              </label>
-              <label class="checkbox-label">
-                <input type="checkbox" id="date-deduct-holidays" checked>
-                <span>Exclude Public Holidays from Business Days</span>
-              </label>
-            </div>
+              <div class="form-group" style="margin-top: 1rem;">
+                <label for="date-end" style="font-weight: 600; color: #334155;">End Date</label>
+                <input type="date" id="date-end" class="form-control">
+              </div>
 
-            <div class="button-row">
-              <button id="date-calculate-btn" class="btn btn-primary">⚡ Calculate</button>
-              <button id="date-swap-btn" class="btn btn-secondary">Swap Dates</button>
+              <div class="form-options">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="date-include-end">
+                  <span>Include end day in calculation (+1 day)</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="date-deduct-holidays" checked>
+                  <span>Exclude Public Holidays from Business Days</span>
+                </label>
+              </div>
+
+              <div class="button-row" style="margin-top: 1.25rem;">
+                <button id="date-calculate-btn" type="button" class="btn-calculate">
+                  <span>Calculate</span>
+                  <span class="btn-calc-arrow">
+                    <svg viewBox="0 0 20 20" width="12" height="12" fill="#ffffff">
+                      <path d="M6 4l10 6-10 6V4z"/>
+                    </svg>
+                  </span>
+                </button>
+                <button id="date-swap-btn" type="button" class="btn btn-secondary">Swap Dates</button>
+              </div>
             </div>
           </div>
 
@@ -300,29 +316,45 @@
           </div>
 
           <div class="live-grid">
-            <div class="live-controls">
-              <h3 style="margin-bottom: 0.75rem; font-size: 1.05rem; color: var(--dark);">Date Math Tool</h3>
-
-              <div class="form-group">
-                <label for="math-base-date">Start Date</label>
-                <input type="date" id="math-base-date" class="form-control">
+            <div class="live-controls calc-card-segmented" style="padding: 0;">
+              <div class="calc-instruction-banner">
+                <span class="calc-instruction-icon">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                    <path d="M12 16l-6-6h12l-6 6z"/>
+                  </svg>
+                </span>
+                <span class="calc-instruction-text">Modify the values and click Compute Date</span>
               </div>
 
-              <div class="form-group">
-                <label for="math-operation">Operation</label>
-                <select id="math-operation" class="form-control">
-                  <option value="add">Add (+)</option>
-                  <option value="subtract">Subtract (-)</option>
-                </select>
-              </div>
+              <div class="calc-segmented-body">
+                <div class="form-group">
+                  <label for="math-base-date" style="font-weight: 600; color: #334155;">Start Date</label>
+                  <input type="date" id="math-base-date" class="form-control">
+                </div>
 
-              <div class="form-group">
-                <label for="math-days">Number of Days</label>
-                <input type="number" id="math-days" class="form-control" value="45" min="1" max="100000">
-              </div>
+                <div class="form-group" style="margin-top: 1rem;">
+                  <label for="math-operation" style="font-weight: 600; color: #334155;">Operation</label>
+                  <select id="math-operation" class="form-control">
+                    <option value="add">Add (+)</option>
+                    <option value="subtract">Subtract (-)</option>
+                  </select>
+                </div>
 
-              <div class="button-row">
-                <button id="math-calc-btn" class="btn btn-primary">⚡ Compute Target Date</button>
+                <div class="form-group" style="margin-top: 1rem;">
+                  <label for="math-days" style="font-weight: 600; color: #334155;">Number of Days</label>
+                  <input type="number" id="math-days" class="form-control" value="45" min="1" max="100000">
+                </div>
+
+                <div class="button-row" style="margin-top: 1.25rem;">
+                  <button id="math-calc-btn" type="button" class="btn-calculate">
+                    <span>Compute Target Date</span>
+                    <span class="btn-calc-arrow">
+                      <svg viewBox="0 0 20 20" width="12" height="12" fill="#ffffff">
+                        <path d="M6 4l10 6-10 6V4z"/>
+                      </svg>
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -455,6 +487,12 @@
     dStart.value = today.toISOString().split("T")[0];
     dEnd.value = future.toISOString().split("T")[0];
 
+    // Initialize Friendly Smart Date Pickers (Calculator.net style)
+    if (typeof SmartDatePicker !== 'undefined') {
+      SmartDatePicker.attach(dStart);
+      SmartDatePicker.attach(dEnd);
+    }
+
     function calculateDiff() {
       if (!dStart.value || !dEnd.value) return;
       const res = DateEngine.calculateDiff(dStart.value, dEnd.value, {
@@ -527,6 +565,10 @@
     const mathDays = document.getElementById("math-days");
 
     mathBase.value = today.toISOString().split("T")[0];
+
+    if (typeof SmartDatePicker !== 'undefined') {
+      SmartDatePicker.attach(mathBase);
+    }
 
     function calculateDateMath() {
       if (!mathBase.value || !mathDays.value) return;
