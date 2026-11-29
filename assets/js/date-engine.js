@@ -390,17 +390,13 @@ class SmartDatePicker {
       });
     }
 
-    // Connect calendar trigger button to native date picker
+    // Connect calendar trigger button to modern professional calendar popup
     const triggerPicker = (e) => {
       if (e) e.stopPropagation();
-      try {
-        if (typeof input.showPicker === 'function') {
-          input.showPicker();
-          return;
-        }
-      } catch (err) {}
-      input.focus();
-      input.click();
+      openProCalendar(input, calWrapper, (formatted) => {
+        input.value = formatted;
+        syncFromNative();
+      });
     };
 
     calBtn.addEventListener('click', triggerPicker);
@@ -424,14 +420,285 @@ class SmartDatePicker {
   }
 }
 
+/**
+ * Professional Interactive Calendar Dropdown Popup
+ * Attractive, modern UI with smooth transitions, Month/Year quick jump, and real-time date selection.
+ */
+class ProfessionalCalendarPopup {
+  static popup = null;
+  static activeInput = null;
+  static onSelectCallback = null;
+  static currentYear = new Date().getFullYear();
+  static currentMonth = new Date().getMonth(); // 0-11
+  static selectedDate = null; // YYYY-MM-DD
+
+  static init() {
+    if (this.popup) return;
+
+    this.popup = document.createElement('div');
+    this.popup.className = 'pro-cal-popup';
+    this.popup.id = 'pro-cal-popup';
+
+    this.popup.innerHTML = `
+      <div class="pro-cal-header">
+        <button type="button" class="pro-cal-nav-btn" id="pro-cal-prev" aria-label="Previous Month">‹</button>
+        <div class="pro-cal-title-group">
+          <select class="pro-cal-month-select" id="pro-cal-month-sel">
+            <option value="0">January</option>
+            <option value="1">February</option>
+            <option value="2">March</option>
+            <option value="3">April</option>
+            <option value="4">May</option>
+            <option value="5">June</option>
+            <option value="6">July</option>
+            <option value="7">August</option>
+            <option value="8">September</option>
+            <option value="9">October</option>
+            <option value="10">November</option>
+            <option value="11">December</option>
+          </select>
+          <select class="pro-cal-year-select" id="pro-cal-year-sel"></select>
+        </div>
+        <button type="button" class="pro-cal-nav-btn" id="pro-cal-next" aria-label="Next Month">›</button>
+      </div>
+
+      <div class="pro-cal-weekdays">
+        <span class="weekend">Su</span>
+        <span>Mo</span>
+        <span>Tu</span>
+        <span>We</span>
+        <span>Th</span>
+        <span>Fr</span>
+        <span class="weekend">Sa</span>
+      </div>
+
+      <div class="pro-cal-days-grid" id="pro-cal-grid"></div>
+
+      <div class="pro-cal-footer">
+        <button type="button" class="pro-cal-footer-btn today-btn" id="pro-cal-today">Today</button>
+        <button type="button" class="pro-cal-footer-btn" id="pro-cal-close">Close</button>
+      </div>
+    `;
+
+    document.body.appendChild(this.popup);
+
+    // Populate Year dropdown (1920 to 2080)
+    const yearSel = document.getElementById('pro-cal-year-sel');
+    for (let y = 1920; y <= 2080; y++) {
+      const opt = document.createElement('option');
+      opt.value = y;
+      opt.textContent = y;
+      yearSel.appendChild(opt);
+    }
+
+    // Nav listeners
+    document.getElementById('pro-cal-prev').addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.currentMonth--;
+      if (this.currentMonth < 0) {
+        this.currentMonth = 11;
+        this.currentYear--;
+      }
+      this.render();
+    });
+
+    document.getElementById('pro-cal-next').addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.currentMonth++;
+      if (this.currentMonth > 11) {
+        this.currentMonth = 0;
+        this.currentYear++;
+      }
+      this.render();
+    });
+
+    document.getElementById('pro-cal-month-sel').addEventListener('change', (e) => {
+      this.currentMonth = parseInt(e.target.value, 10);
+      this.render();
+    });
+
+    document.getElementById('pro-cal-year-sel').addEventListener('change', (e) => {
+      this.currentYear = parseInt(e.target.value, 10);
+      this.render();
+    });
+
+    document.getElementById('pro-cal-today').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const now = new Date();
+      this.selectDate(now.getFullYear(), now.getMonth(), now.getDate());
+    });
+
+    document.getElementById('pro-cal-close').addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.close();
+    });
+
+    // Close when clicking outside
+    document.addEventListener('click', (e) => {
+      if (this.popup && this.popup.classList.contains('active')) {
+        if (!this.popup.contains(e.target) && !e.target.closest('.sdp-cal-wrapper')) {
+          this.close();
+        }
+      }
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.popup && this.popup.classList.contains('active')) {
+        this.close();
+      }
+    });
+  }
+
+  static open({ inputId, anchorEl, onSelect }) {
+    this.init();
+    this.activeInput = typeof inputId === 'string' ? document.getElementById(inputId) : inputId;
+    this.onSelectCallback = onSelect;
+
+    let initDate = new Date();
+    if (this.activeInput && this.activeInput.value && this.activeInput.value.includes('-')) {
+      const parts = this.activeInput.value.split('-');
+      const y = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10) - 1;
+      const d = parseInt(parts[2], 10);
+      if (!isNaN(y) && !isNaN(m) && !isNaN(d)) {
+        initDate = new Date(y, m, d);
+        this.selectedDate = this.activeInput.value;
+      }
+    }
+
+    this.currentYear = initDate.getFullYear();
+    this.currentMonth = initDate.getMonth();
+    this.render();
+
+    // Position popup anchored to button
+    if (anchorEl) {
+      const rect = anchorEl.getBoundingClientRect();
+      const popupWidth = 295;
+      let left = rect.left + window.scrollX;
+      let top = rect.bottom + window.scrollY + 6;
+
+      if (left + popupWidth > window.innerWidth - 10) {
+        left = window.innerWidth - popupWidth - 14;
+      }
+      if (left < 10) left = 10;
+
+      this.popup.style.left = `${left}px`;
+      this.popup.style.top = `${top}px`;
+    }
+
+    this.popup.classList.add('active');
+  }
+
+  static close() {
+    if (this.popup) {
+      this.popup.classList.remove('active');
+    }
+  }
+
+  static render() {
+    document.getElementById('pro-cal-month-sel').value = this.currentMonth;
+    document.getElementById('pro-cal-year-sel').value = this.currentYear;
+
+    const grid = document.getElementById('pro-cal-grid');
+    grid.innerHTML = '';
+
+    const firstDayIndex = new Date(this.currentYear, this.currentMonth, 1).getDay(); // 0 (Sun) - 6 (Sat)
+    const daysInMonth = new Date(this.currentYear, this.currentMonth + 1, 0).getDate();
+    const daysInPrevMonth = new Date(this.currentYear, this.currentMonth, 0).getDate();
+
+    const today = new Date();
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+    // Leading days from previous month
+    for (let i = firstDayIndex - 1; i >= 0; i--) {
+      const dayNum = daysInPrevMonth - i;
+      const cell = document.createElement('div');
+      cell.className = 'pro-cal-cell other-month';
+      cell.textContent = dayNum;
+      cell.addEventListener('click', (e) => {
+        e.stopPropagation();
+        let prevM = this.currentMonth - 1;
+        let prevY = this.currentYear;
+        if (prevM < 0) { prevM = 11; prevY--; }
+        this.selectDate(prevY, prevM, dayNum);
+      });
+      grid.appendChild(cell);
+    }
+
+    // Days of current month
+    for (let d = 1; d <= daysInMonth; d++) {
+      const cell = document.createElement('div');
+      cell.className = 'pro-cal-cell';
+      cell.textContent = d;
+
+      const dateStr = `${this.currentYear}-${String(this.currentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      if (dateStr === todayStr) {
+        cell.classList.add('today');
+      }
+      if (this.selectedDate && dateStr === this.selectedDate) {
+        cell.classList.add('selected');
+      }
+
+      cell.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.selectDate(this.currentYear, this.currentMonth, d);
+      });
+      grid.appendChild(cell);
+    }
+
+    // Trailing days from next month to fill grid
+    const totalCells = firstDayIndex + daysInMonth;
+    const remainingCells = (7 - (totalCells % 7)) % 7;
+    for (let n = 1; n <= remainingCells; n++) {
+      const cell = document.createElement('div');
+      cell.className = 'pro-cal-cell other-month';
+      cell.textContent = n;
+      cell.addEventListener('click', (e) => {
+        e.stopPropagation();
+        let nextM = this.currentMonth + 1;
+        let nextY = this.currentYear;
+        if (nextM > 11) { nextM = 0; nextY++; }
+        this.selectDate(nextY, nextM, n);
+      });
+      grid.appendChild(cell);
+    }
+  }
+
+  static selectDate(year, month, day) {
+    const formatted = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    this.selectedDate = formatted;
+
+    if (this.activeInput) {
+      this.activeInput.value = formatted;
+      this.activeInput.dispatchEvent(new Event('input', { bubbles: true }));
+      this.activeInput.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    if (typeof this.onSelectCallback === 'function') {
+      this.onSelectCallback(formatted, year, month + 1, day);
+    }
+
+    this.close();
+  }
+}
+
+// Global convenience function to open professional calendar
+function openProCalendar(inputId, anchorEl, onSelect) {
+  ProfessionalCalendarPopup.open({ inputId, anchorEl, onSelect });
+}
+
 // Auto-expose to window
 if (typeof window !== 'undefined') {
   window.DateEngine = DateEngine;
   window.SmartDatePicker = SmartDatePicker;
+  window.ProfessionalCalendarPopup = ProfessionalCalendarPopup;
+  window.openProCalendar = openProCalendar;
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { DateEngine, SmartDatePicker };
+  module.exports = { DateEngine, SmartDatePicker, ProfessionalCalendarPopup, openProCalendar };
 }
+
 
 

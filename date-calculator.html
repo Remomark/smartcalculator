@@ -176,17 +176,93 @@
             </div>
 
             <div class="calc-segmented-body">
-              <div class="form-group">
-                <label for="date-start" style="font-weight: 600; color: #334155;">Start Date</label>
-                <input type="date" id="date-start" class="form-control">
+              <div class="calc-date-table">
+                <!-- Row 1: Start Date -->
+                <div class="calc-date-row">
+                  <label for="date-start-month" class="calc-date-label">Start Date</label>
+                  <div class="calc-date-control-col">
+                    <div class="sdp-container">
+                      <select id="date-start-month" class="sdp-select sdp-month" aria-label="Start Month">
+                        <option value="01">Jan</option>
+                        <option value="02">Feb</option>
+                        <option value="03">Mar</option>
+                        <option value="04">Apr</option>
+                        <option value="05">May</option>
+                        <option value="06">Jun</option>
+                        <option value="07">Jul</option>
+                        <option value="08">Aug</option>
+                        <option value="09">Sep</option>
+                        <option value="10">Oct</option>
+                        <option value="11">Nov</option>
+                        <option value="12">Dec</option>
+                      </select>
+                      <select id="date-start-day" class="sdp-select sdp-day" aria-label="Start Day"></select>
+                      <input type="number" id="date-start-year" class="sdp-input sdp-year" min="1900" max="2150" aria-label="Start Year">
+                      <div class="sdp-cal-wrapper" onclick="openCalendarPicker('date-start', this)">
+                        <button type="button" class="sdp-cal-btn" title="Open Professional Calendar" aria-label="Open Calendar">
+                          <svg class="sdp-cal-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
+                            <rect x="2.5" y="4" width="19" height="17" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+                            <rect x="2.5" y="4" width="19" height="5" rx="1" fill="#2563eb"/>
+                            <line x1="7" y1="2" x2="7" y2="5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="17" y1="2" x2="17" y2="5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                            <rect x="5.5" y="11" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="10.5" y="11" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="15.5" y="11" width="3" height="2.5" fill="#ef4444" stroke="#dc2626" stroke-width="0.5"/>
+                            <rect x="5.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="10.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="15.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                          </svg>
+                        </button>
+                        <input type="date" id="date-start" class="sdp-hidden-native-input" style="display:none;">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 2: End Date -->
+                <div class="calc-date-row">
+                  <label for="date-end-month" class="calc-date-label">End Date</label>
+                  <div class="calc-date-control-col">
+                    <div class="sdp-container">
+                      <select id="date-end-month" class="sdp-select sdp-month" aria-label="End Month">
+                        <option value="01">Jan</option>
+                        <option value="02">Feb</option>
+                        <option value="03">Mar</option>
+                        <option value="04">Apr</option>
+                        <option value="05">May</option>
+                        <option value="06">Jun</option>
+                        <option value="07">Jul</option>
+                        <option value="08">Aug</option>
+                        <option value="09">Sep</option>
+                        <option value="10">Oct</option>
+                        <option value="11">Nov</option>
+                        <option value="12">Dec</option>
+                      </select>
+                      <select id="date-end-day" class="sdp-select sdp-day" aria-label="End Day"></select>
+                      <input type="number" id="date-end-year" class="sdp-input sdp-year" min="1900" max="2150" aria-label="End Year">
+                      <div class="sdp-cal-wrapper" onclick="openCalendarPicker('date-end', this)">
+                        <button type="button" class="sdp-cal-btn" title="Open Professional Calendar" aria-label="Open Calendar">
+                          <svg class="sdp-cal-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
+                            <rect x="2.5" y="4" width="19" height="17" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+                            <rect x="2.5" y="4" width="19" height="5" rx="1" fill="#2563eb"/>
+                            <line x1="7" y1="2" x2="7" y2="5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="17" y1="2" x2="17" y2="5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                            <rect x="5.5" y="11" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="10.5" y="11" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="15.5" y="11" width="3" height="2.5" fill="#ef4444" stroke="#dc2626" stroke-width="0.5"/>
+                            <rect x="5.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="10.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="15.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                          </svg>
+                        </button>
+                        <input type="date" id="date-end" class="sdp-hidden-native-input" style="display:none;">
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <div class="form-group" style="margin-top: 1rem;">
-                <label for="date-end" style="font-weight: 600; color: #334155;">End Date</label>
-                <input type="date" id="date-end" class="form-control">
-              </div>
-
-              <div class="form-options">
+              <div class="form-options" style="margin-top: 1rem;">
                 <label class="checkbox-label">
                   <input type="checkbox" id="date-include-end">
                   <span>Include end day in calculation (+1 day)</span>
@@ -325,9 +401,45 @@
               </div>
 
               <div class="calc-segmented-body">
-                <div class="form-group">
-                  <label for="math-base-date" style="font-weight: 600; color: #334155;">Start Date</label>
-                  <input type="date" id="math-base-date" class="form-control">
+                <div class="calc-date-row">
+                  <label for="math-base-month" class="calc-date-label">Start Date</label>
+                  <div class="calc-date-control-col">
+                    <div class="sdp-container">
+                      <select id="math-base-month" class="sdp-select sdp-month" aria-label="Start Month">
+                        <option value="01">Jan</option>
+                        <option value="02">Feb</option>
+                        <option value="03">Mar</option>
+                        <option value="04">Apr</option>
+                        <option value="05">May</option>
+                        <option value="06">Jun</option>
+                        <option value="07">Jul</option>
+                        <option value="08">Aug</option>
+                        <option value="09">Sep</option>
+                        <option value="10">Oct</option>
+                        <option value="11">Nov</option>
+                        <option value="12">Dec</option>
+                      </select>
+                      <select id="math-base-day" class="sdp-select sdp-day" aria-label="Start Day"></select>
+                      <input type="number" id="math-base-year" class="sdp-input sdp-year" min="1900" max="2150" aria-label="Start Year">
+                      <div class="sdp-cal-wrapper" onclick="openCalendarPicker('math-base-date', this)">
+                        <button type="button" class="sdp-cal-btn" title="Open Professional Calendar" aria-label="Open Calendar">
+                          <svg class="sdp-cal-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
+                            <rect x="2.5" y="4" width="19" height="17" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+                            <rect x="2.5" y="4" width="19" height="5" rx="1" fill="#2563eb"/>
+                            <line x1="7" y1="2" x2="7" y2="5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="17" y1="2" x2="17" y2="5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                            <rect x="5.5" y="11" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="10.5" y="11" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="15.5" y="11" width="3" height="2.5" fill="#ef4444" stroke="#dc2626" stroke-width="0.5"/>
+                            <rect x="5.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="10.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                            <rect x="15.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
+                          </svg>
+                        </button>
+                        <input type="date" id="math-base-date" class="sdp-hidden-native-input" style="display:none;">
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="form-group" style="margin-top: 1rem;">
@@ -465,25 +577,98 @@
   <script src="assets/js/calculators-data.js"></script>
   <script src="assets/js/app.js"></script>
   <script>
+    function openCalendarPicker(id, anchorEl) {
+      openProCalendar(id, anchorEl, (val) => {
+        if (id === 'date-start') {
+          syncStartFromDate(val);
+          calculateDiff();
+        } else if (id === 'date-end') {
+          syncEndFromDate(val);
+          calculateDiff();
+        } else if (id === 'math-base-date') {
+          syncMathBaseFromDate(val);
+          calculateDateMath();
+        }
+      });
+    }
+
+    function populateDays(dayEl, selectedDay, year, month) {
+      const maxDays = new Date(year, parseInt(month, 10), 0).getDate() || 31;
+      const currentSelected = parseInt(selectedDay, 10) || 1;
+      dayEl.innerHTML = "";
+      for (let d = 1; d <= maxDays; d++) {
+        const opt = document.createElement("option");
+        opt.value = String(d).padStart(2, "0");
+        opt.textContent = d;
+        if (d === currentSelected || (currentSelected > maxDays && d === maxDays)) {
+          opt.selected = true;
+        }
+        dayEl.appendChild(opt);
+      }
+    }
+
     // Tool 1: Days Between Dates
+    const dStartMonth = document.getElementById("date-start-month");
+    const dStartDay = document.getElementById("date-start-day");
+    const dStartYear = document.getElementById("date-start-year");
     const dStart = document.getElementById("date-start");
+
+    const dEndMonth = document.getElementById("date-end-month");
+    const dEndDay = document.getElementById("date-end-day");
+    const dEndYear = document.getElementById("date-end-year");
     const dEnd = document.getElementById("date-end");
+
     const dInc = document.getElementById("date-include-end");
     const dDed = document.getElementById("date-deduct-holidays");
     const dSwap = document.getElementById("date-swap-btn");
 
-    const today = new Date();
-    const future = new Date();
-    future.setDate(today.getDate() + 90);
-
-    dStart.value = today.toISOString().split("T")[0];
-    dEnd.value = future.toISOString().split("T")[0];
-
-    // Initialize Friendly Smart Date Pickers (Calculator.net style)
-    if (typeof SmartDatePicker !== 'undefined') {
-      SmartDatePicker.attach(dStart);
-      SmartDatePicker.attach(dEnd);
+    function syncStartFromDate(val) {
+      if (!val || !val.includes("-")) return;
+      const [y, m, d] = val.split("-");
+      dStartYear.value = parseInt(y, 10);
+      dStartMonth.value = String(m).padStart(2, "0");
+      populateDays(dStartDay, d, parseInt(y, 10), m);
+      dStartDay.value = String(parseInt(d, 10)).padStart(2, "0");
+      dStart.value = val;
     }
+
+    function syncStartToDate() {
+      const y = parseInt(dStartYear.value, 10) || new Date().getFullYear();
+      const m = dStartMonth.value || "01";
+      populateDays(dStartDay, dStartDay.value, y, m);
+      const d = dStartDay.value || "01";
+      dStart.value = `${y}-${m}-${d}`;
+      calculateDiff();
+    }
+
+    function syncEndFromDate(val) {
+      if (!val || !val.includes("-")) return;
+      const [y, m, d] = val.split("-");
+      dEndYear.value = parseInt(y, 10);
+      dEndMonth.value = String(m).padStart(2, "0");
+      populateDays(dEndDay, d, parseInt(y, 10), m);
+      dEndDay.value = String(parseInt(d, 10)).padStart(2, "0");
+      dEnd.value = val;
+    }
+
+    function syncEndToDate() {
+      const y = parseInt(dEndYear.value, 10) || new Date().getFullYear();
+      const m = dEndMonth.value || "01";
+      populateDays(dEndDay, dEndDay.value, y, m);
+      const d = dEndDay.value || "01";
+      dEnd.value = `${y}-${m}-${d}`;
+      calculateDiff();
+    }
+
+    dStartMonth.addEventListener("change", syncStartToDate);
+    dStartDay.addEventListener("change", syncStartToDate);
+    dStartYear.addEventListener("input", syncStartToDate);
+    dStartYear.addEventListener("change", syncStartToDate);
+
+    dEndMonth.addEventListener("change", syncEndToDate);
+    dEndDay.addEventListener("change", syncEndToDate);
+    dEndYear.addEventListener("input", syncEndToDate);
+    dEndYear.addEventListener("change", syncEndToDate);
 
     function calculateDiff() {
       if (!dStart.value || !dEnd.value) return;
@@ -536,31 +721,48 @@
       document.getElementById("date-cal-end").innerHTML = DateEngine.renderMiniCalendar(dEnd.value, true);
     }
 
-    dStart.addEventListener("input", calculateDiff);
-    dEnd.addEventListener("input", calculateDiff);
     dInc.addEventListener("change", calculateDiff);
     dDed.addEventListener("change", calculateDiff);
     document.getElementById("date-calculate-btn").addEventListener("click", calculateDiff);
 
     dSwap.addEventListener("click", () => {
       const temp = dStart.value;
-      dStart.value = dEnd.value;
-      dEnd.value = temp;
+      syncStartFromDate(dEnd.value);
+      syncEndFromDate(temp);
       calculateDiff();
     });
 
-    calculateDiff();
-
     // Tool 2: Add or Subtract Days
+    const mathBaseMonth = document.getElementById("math-base-month");
+    const mathBaseDay = document.getElementById("math-base-day");
+    const mathBaseYear = document.getElementById("math-base-year");
     const mathBase = document.getElementById("math-base-date");
     const mathOp = document.getElementById("math-operation");
     const mathDays = document.getElementById("math-days");
 
-    mathBase.value = today.toISOString().split("T")[0];
-
-    if (typeof SmartDatePicker !== 'undefined') {
-      SmartDatePicker.attach(mathBase);
+    function syncMathBaseFromDate(val) {
+      if (!val || !val.includes("-")) return;
+      const [y, m, d] = val.split("-");
+      mathBaseYear.value = parseInt(y, 10);
+      mathBaseMonth.value = String(m).padStart(2, "0");
+      populateDays(mathBaseDay, d, parseInt(y, 10), m);
+      mathBaseDay.value = String(parseInt(d, 10)).padStart(2, "0");
+      mathBase.value = val;
     }
+
+    function syncMathBaseToDate() {
+      const y = parseInt(mathBaseYear.value, 10) || new Date().getFullYear();
+      const m = mathBaseMonth.value || "01";
+      populateDays(mathBaseDay, mathBaseDay.value, y, m);
+      const d = mathBaseDay.value || "01";
+      mathBase.value = `${y}-${m}-${d}`;
+      calculateDateMath();
+    }
+
+    mathBaseMonth.addEventListener("change", syncMathBaseToDate);
+    mathBaseDay.addEventListener("change", syncMathBaseToDate);
+    mathBaseYear.addEventListener("input", syncMathBaseToDate);
+    mathBaseYear.addEventListener("change", syncMathBaseToDate);
 
     function calculateDateMath() {
       if (!mathBase.value || !mathDays.value) return;
@@ -573,11 +775,20 @@
       document.getElementById("math-cal-target").innerHTML = DateEngine.renderMiniCalendar(targetDate, true);
     }
 
-    mathBase.addEventListener("input", calculateDateMath);
     mathOp.addEventListener("change", calculateDateMath);
     mathDays.addEventListener("input", calculateDateMath);
     document.getElementById("math-calc-btn").addEventListener("click", calculateDateMath);
 
+    // Initial setup on load
+    const today = new Date();
+    const future = new Date();
+    future.setDate(today.getDate() + 90);
+
+    syncStartFromDate(today.toISOString().split("T")[0]);
+    syncEndFromDate(future.toISOString().split("T")[0]);
+    calculateDiff();
+
+    syncMathBaseFromDate(today.toISOString().split("T")[0]);
     calculateDateMath();
   </script>
 </body>

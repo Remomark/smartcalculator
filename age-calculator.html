@@ -157,8 +157,8 @@
                       </select>
                       <select id="birth-day" class="sdp-select sdp-day" aria-label="Birth Day"></select>
                       <input type="number" id="birth-year" class="sdp-input sdp-year" value="2000" min="1900" max="2150" aria-label="Birth Year">
-                      <div class="sdp-cal-wrapper" onclick="openCalendarPicker('birth-date')">
-                        <button type="button" class="sdp-cal-btn" title="Open Calendar Picker" aria-label="Open Calendar">
+                      <div class="sdp-cal-wrapper" onclick="openCalendarPicker('birth-date', this)">
+                        <button type="button" class="sdp-cal-btn" title="Open Professional Calendar" aria-label="Open Calendar">
                           <svg class="sdp-cal-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
                             <rect x="2.5" y="4" width="19" height="17" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
                             <rect x="2.5" y="4" width="19" height="5" rx="1" fill="#2563eb"/>
@@ -172,7 +172,7 @@
                             <rect x="15.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
                           </svg>
                         </button>
-                        <input type="date" id="birth-date" class="sdp-hidden-native-input" value="2000-11-28">
+                        <input type="date" id="birth-date" class="sdp-hidden-native-input" value="2000-11-28" style="display:none;">
                       </div>
                     </div>
                     <div class="quick-preset-chips" style="margin-top: 0.35rem;">
@@ -205,8 +205,8 @@
                       </select>
                       <select id="target-day" class="sdp-select sdp-day" aria-label="Target Day"></select>
                       <input type="number" id="target-year" class="sdp-input sdp-year" value="2026" min="1900" max="2150" aria-label="Target Year">
-                      <div class="sdp-cal-wrapper" onclick="openCalendarPicker('target-date')">
-                        <button type="button" class="sdp-cal-btn" title="Open Calendar Picker" aria-label="Open Calendar">
+                      <div class="sdp-cal-wrapper" onclick="openCalendarPicker('target-date', this)">
+                        <button type="button" class="sdp-cal-btn" title="Open Professional Calendar" aria-label="Open Calendar">
                           <svg class="sdp-cal-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
                             <rect x="2.5" y="4" width="19" height="17" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
                             <rect x="2.5" y="4" width="19" height="5" rx="1" fill="#2563eb"/>
@@ -220,7 +220,7 @@
                             <rect x="15.5" y="15" width="2.5" height="2" fill="#94a3b8"/>
                           </svg>
                         </button>
-                        <input type="date" id="target-date" class="sdp-hidden-native-input" value="2026-11-28">
+                        <input type="date" id="target-date" class="sdp-hidden-native-input" value="2026-11-28" style="display:none;">
                       </div>
                     </div>
                     <div class="quick-preset-chips" style="margin-top: 0.35rem;">
@@ -406,17 +406,17 @@
     const calcBtn = document.getElementById("calc-age-btn");
     const todayBtn = document.getElementById("today-btn");
 
-    function openCalendarPicker(id) {
+    function openCalendarPicker(id, anchorEl) {
       const el = document.getElementById(id);
       if (!el) return;
-      try {
-        if (typeof el.showPicker === 'function') {
-          el.showPicker();
-          return;
+      openProCalendar(id, anchorEl || el, (val) => {
+        if (id === 'birth-date') {
+          syncBirthFromDate(val);
+        } else {
+          syncTargetFromDate(val);
         }
-      } catch (err) {}
-      el.focus();
-      el.click();
+        calculateAge();
+      });
     }
 
     function populateDays(dayEl, selectedDay, year, month) {
