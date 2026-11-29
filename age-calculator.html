@@ -157,7 +157,7 @@
                       </select>
                       <select id="birth-day" class="sdp-select sdp-day" aria-label="Birth Day"></select>
                       <input type="number" id="birth-year" class="sdp-input sdp-year" value="2000" min="1900" max="2150" aria-label="Birth Year">
-                      <div class="sdp-cal-wrapper">
+                      <div class="sdp-cal-wrapper" onclick="openCalendarPicker('birth-date')">
                         <button type="button" class="sdp-cal-btn" title="Open Calendar Picker" aria-label="Open Calendar">
                           <svg class="sdp-cal-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
                             <rect x="2.5" y="4" width="19" height="17" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
@@ -205,7 +205,7 @@
                       </select>
                       <select id="target-day" class="sdp-select sdp-day" aria-label="Target Day"></select>
                       <input type="number" id="target-year" class="sdp-input sdp-year" value="2026" min="1900" max="2150" aria-label="Target Year">
-                      <div class="sdp-cal-wrapper">
+                      <div class="sdp-cal-wrapper" onclick="openCalendarPicker('target-date')">
                         <button type="button" class="sdp-cal-btn" title="Open Calendar Picker" aria-label="Open Calendar">
                           <svg class="sdp-cal-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
                             <rect x="2.5" y="4" width="19" height="17" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
@@ -241,7 +241,7 @@
                     </svg>
                   </span>
                 </button>
-                <button id="today-btn" type="button" class="btn btn-secondary" style="padding: 0.55rem 1rem;">Reset</button>
+                <button id="today-btn" type="button" class="btn-reset">Reset</button>
               </div>
             </div>
           </div>
@@ -405,6 +405,19 @@
 
     const calcBtn = document.getElementById("calc-age-btn");
     const todayBtn = document.getElementById("today-btn");
+
+    function openCalendarPicker(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      try {
+        if (typeof el.showPicker === 'function') {
+          el.showPicker();
+          return;
+        }
+      } catch (err) {}
+      el.focus();
+      el.click();
+    }
 
     function populateDays(dayEl, selectedDay, year, month) {
       const maxDays = new Date(year, parseInt(month, 10), 0).getDate() || 31;

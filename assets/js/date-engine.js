@@ -391,28 +391,30 @@ class SmartDatePicker {
     }
 
     // Connect calendar trigger button to native date picker
-    calBtn.addEventListener('click', (e) => {
-      e.preventDefault();
+    const triggerPicker = (e) => {
+      if (e) e.stopPropagation();
       try {
         if (typeof input.showPicker === 'function') {
           input.showPicker();
-        } else {
-          input.focus();
+          return;
         }
-      } catch (err) {
-        input.focus();
-      }
-    });
+      } catch (err) {}
+      input.focus();
+      input.click();
+    };
 
-    // Hide native input visually while keeping it accessible in DOM
-    input.classList.add('sdp-hidden-native-input');
-    calWrapper.appendChild(input);
+    calBtn.addEventListener('click', triggerPicker);
+    calWrapper.addEventListener('click', triggerPicker);
 
     // Insert container into DOM before input
-    if (input.parentNode && input.parentNode !== calWrapper) {
-      input.parentNode.insertBefore(container, input);
-      calWrapper.appendChild(input);
+    const originalParent = input.parentNode;
+    if (originalParent) {
+      originalParent.insertBefore(container, input);
     }
+
+    // Hide native input visually while keeping it inside calWrapper
+    input.classList.add('sdp-hidden-native-input');
+    calWrapper.appendChild(input);
 
     return container;
   }
