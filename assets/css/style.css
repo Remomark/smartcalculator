@@ -1179,64 +1179,71 @@ select.form-control {
     border-bottom: 1px solid #e2e8f0;
   }
 
-  /* Transform vertical list to horizontal scrollable pill tabs */
+  /* Grid Tab Format: Fits all 10 tools entirely in the same frame without scrolling */
   .stage-triple-grid .sidebar-calc-list {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    gap: 0.45rem;
-    padding: 0.2rem 0.1rem 0.45rem 0.1rem;
-    scrollbar-width: none; /* Firefox */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.4rem;
+    padding: 0.2rem 0;
+    overflow: visible;
   }
 
-  .stage-triple-grid .sidebar-calc-list::-webkit-scrollbar {
-    display: none; /* Chrome, Safari */
+  @media (min-width: 480px) and (max-width: 768px) {
+    .stage-triple-grid .sidebar-calc-list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
   }
 
   .stage-triple-grid .sidebar-calc-item {
-    flex-shrink: 0;
+    width: 100%;
   }
 
   .stage-triple-grid .sidebar-calc-item a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.35rem 0.75rem;
+    justify-content: flex-start;
+    gap: 0.35rem;
+    padding: 0.4rem 0.55rem;
     background: #ffffff;
     border: 1px solid var(--border);
-    border-radius: 9999px; /* Smooth pill tab shape */
-    font-size: 0.8rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--dark);
     white-space: nowrap;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     transition: all 0.15s ease;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .stage-triple-grid .sidebar-calc-item a:hover {
     background: var(--primary-light);
     color: var(--primary);
     border-color: var(--primary);
-    transform: none;
   }
 
   .stage-triple-grid .sidebar-calc-item.active a {
     background: var(--primary);
     color: #ffffff;
     border-color: var(--primary);
-    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 2px 5px rgba(79, 70, 229, 0.25);
   }
 
   .stage-triple-grid .sidebar-calc-icon {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     line-height: 1;
+    flex-shrink: 0;
   }
 
   .stage-triple-grid .sidebar-calc-name {
-    flex: none;
-    font-size: 0.8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.76rem;
   }
 }
 
