@@ -976,7 +976,6 @@ select.form-control {
 }
 
 .footer-disclaimer-box {
-  border-top: 1px solid #334155;
   padding-top: 1.75rem;
   font-size: 0.8rem;
   line-height: 1.6;
@@ -999,7 +998,6 @@ select.form-control {
   flex-wrap: wrap;
   gap: 0.75rem;
   padding-top: 1.25rem;
-  border-top: 1px dashed #334155;
   color: #64748b;
   font-size: 0.825rem;
 }
@@ -1072,8 +1070,8 @@ select.form-control {
   .mobile-sticky-anchor {
     display: block;
   }
-  /* Add safe padding to body so bottom content is never obscured */
-  body {
+  /* Add safe padding to body only when mobile sticky anchor ad is present */
+  body:has(.mobile-sticky-anchor) {
     padding-bottom: 60px;
   }
 }

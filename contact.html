@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google Tag Manager / Google Analytics 4 (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M3HSTGPB"></script>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BED2PB91CY"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.0">
     <!-- Standard & Google Search Favicon Suite -->
   <link rel="icon" type="image/svg+xml" href="assets/images/smartcalc-logo.svg?v=4.0">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png?v=4.0">
@@ -74,66 +74,46 @@
       Have a suggestion for a new calculator formula? Found a bug? We’d love to hear from you.
     </p>
 
-    <div class="live-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
-      <div style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-sm);">
-        <h3 style="margin-bottom: 1rem; color: var(--dark); font-size: 1.25rem;">Send a Message</h3>
-        
-        <form id="contact-form" onsubmit="handleContact(event)">
-          <div class="form-group">
-            <label for="c-name">Full Name</label>
-            <input type="text" id="c-name" class="form-control" placeholder="John Doe" required>
-          </div>
-
-          <div class="form-group">
-            <label for="c-email">Email Address</label>
-            <input type="email" id="c-email" class="form-control" placeholder="john@example.com" required>
-          </div>
-
-          <div class="form-group">
-            <label for="c-subject">Topic</label>
-            <select id="c-subject" class="form-control">
-              <option value="feature">Request New Calculator</option>
-              <option value="bug">Report a Bug / Calculation Error</option>
-              <option value="partnership">Partnership & Media</option>
-              <option value="other">General Feedback</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="c-message">Message</label>
-            <textarea id="c-message" class="form-control" rows="4" placeholder="How can we help?" required></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width: 100%;">⚡ Send Message</button>
-        </form>
-
-        <div id="contact-success" style="display:none; margin-top: 1rem; padding: 1rem; background: var(--success-bg); color: var(--success); border-radius: var(--radius-sm); font-weight: 700; text-align: center;">
-          ✅ Thank you! Your message has been received.
-        </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+      <div style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem;">
+        <h4 style="font-size: 1.1rem; color: var(--dark); margin-bottom: 0.5rem;">⚡ Instant Response</h4>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">
+          We prioritize user-requested tools. If there is a high-volume calculator you need that is not yet on our platform, submit it and we will engineer it secure in-browser within 48 hours.
+        </p>
       </div>
 
-      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-        <div style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem;">
-          <h4 style="font-size: 1.1rem; color: var(--dark); margin-bottom: 0.5rem;">⚡ Instant Response</h4>
-          <p style="font-size: 0.9rem; color: var(--text-muted);">
-            We prioritize user-requested tools. If there is a high-volume calculator you need that is not yet on our platform, submit it and we will engineer it secure in-browser within 48 hours.
-          </p>
-        </div>
+      <div style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem;">
+        <h4 style="font-size: 1.1rem; color: var(--dark); margin-bottom: 0.5rem;">📧 Direct Email</h4>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+          For press, enterprise integration, or high-volume API licensing:
+        </p>
+        <a href="mailto:support@getsmartcalculator.com" style="color: var(--primary); font-weight: 700; text-decoration: none;">support@getsmartcalculator.com</a>
+      </div>
 
-        <div style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem;">
-          <h4 style="font-size: 1.1rem; color: var(--dark); margin-bottom: 0.5rem;">📧 Direct Email</h4>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">
-            For press, enterprise integration, or high-volume API licensing:
-          </p>
-          <a href="mailto:support@getsmartcalculator.com" style="color: var(--primary); font-weight: 700; text-decoration: none;">support@getsmartcalculator.com</a>
-        </div>
+      <div style="background: var(--primary-light); border: 1px solid #c7d2fe; border-radius: var(--radius-lg); padding: 1.75rem;">
+        <h4 style="font-size: 1.1rem; color: var(--primary); margin-bottom: 0.5rem;">🔒 Privacy First</h4>
+        <p style="font-size: 0.85rem; color: var(--dark-slate);">
+          We will never sell, rent, or share your contact information with third-party advertisers.
+        </p>
+      </div>
+    </div>
 
-        <div style="background: var(--primary-light); border: 1px solid #c7d2fe; border-radius: var(--radius-lg); padding: 1.75rem;">
-          <h4 style="font-size: 1.1rem; color: var(--primary); margin-bottom: 0.5rem;">🔒 Privacy First</h4>
-          <p style="font-size: 0.85rem; color: var(--dark-slate);">
-            We will never sell, rent, or share your contact information with third-party advertisers.
-          </p>
-        </div>
+    <div style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-sm);">
+      <h3 style="margin-bottom: 0.5rem; color: var(--dark); font-size: 1.25rem;">Send a Message</h3>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem;">
+        Fill out the contact form below. All inquiries are securely received and answered within 24 to 48 business hours.
+      </p>
+
+      <!-- YouForm Secure Free Embed Form Container (https://app.youform.com/forms/zvpbzn6w) -->
+      <div class="youform-embed-wrapper" style="width: 100%; min-height: 600px; border-radius: var(--radius-md); overflow: hidden; background: #FFFFFF; border: 1px solid var(--border); box-shadow: var(--shadow-sm); margin-top: 1rem;">
+        <iframe
+          src="https://app.youform.com/forms/zvpbzn6w"
+          loading="lazy"
+          width="100%"
+          height="620"
+          style="border: 0; width: 100%; min-height: 600px; display: block;"
+          title="GetSmartCalculator Contact Form">
+        </iframe>
       </div>
     </div>
   
@@ -208,13 +188,6 @@
     </div>
   </footer>
 
-  <script>
-    function handleContact(e) {
-      e.preventDefault();
-      document.getElementById("contact-form").style.display = "none";
-      document.getElementById("contact-success").style.display = "block";
-    }
-  </script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/app.js?v=3.0"></script>
 </body>
 </html>
