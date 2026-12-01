@@ -201,6 +201,28 @@ function initFlagshipDemo() {
   runCalculation();
 }
 
+// Mobile Hamburger Menu Toggle
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('mobileMenuBtn');
+  const nav = document.querySelector('.nav-links');
+  if (!btn || !nav) return;
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    nav.classList.toggle('mobile-open');
+  });
+
+  nav.querySelectorAll('.nav-link').forEach((link) => {
+    link.addEventListener('click', () => nav.classList.remove('mobile-open'));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (nav.classList.contains('mobile-open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+      nav.classList.remove('mobile-open');
+    }
+  });
+});
+
 // Register & auto-update network-first Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
